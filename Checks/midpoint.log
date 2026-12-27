@@ -1,0 +1,4 @@
+Transverse rectangles [(1, 1), (1, 2), (1, 3), (2, 2), (2, 3)] exp(2K) (1, 2, 3, 7)
+Checked midpoint normalizations 620
+Consecutive comparisons 600 equal 240 strict 360
+These finite checks do not certify the limiting force ratio.

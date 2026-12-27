@@ -1,0 +1,13 @@
+Free transverse edges. Sections [(1, 1), (1, 3), (2, 2), (2, 3)] q = exp(2K) (2, 3, 7)
+bridge tilt                         3555 passed
+direct four-layer partition            9 passed
+hard ++ convex                       336 passed
+hard ++/+- product concave           336 passed
+hard +- concave                      336 passed
+periodic log convex                  126 passed
+periodic pressure doubling            63 passed
+relative lower tilt                 3555 passed
+surface ++ convex                   1344 passed
+surface +- concave                  1344 passed
+Total 11004 finite identities or inequalities.
+No infinite-volume or continuum inference is tested.

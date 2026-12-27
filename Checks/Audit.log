@@ -1,0 +1,4 @@
+Modules with declarations: 22
+Kernel declarations including generated auxiliaries: 442
+Theorem declarations including generated auxiliaries: 347
+Axioms in the union of all dependency trees: #[propext, Quot.sound, Classical.choice]

@@ -1,0 +1,34 @@
+Initial project build with pinned dependency cache
+✔ [1913/1918] Built Casimir.Area (22s)
+✔ [1958/1994] Built Casimir.Data (22s)
+✔ [1987/2016] Built Casimir.DataTrace (24s)
+✔ [1988/2016] Built Casimir.DataPins (24s)
+✔ [2118/2128] Built Casimir.DataPack (16s)
+✔ [2124/2128] Built Casimir.Secants (16s)
+✔ [2125/2169] Built Casimir.SecantsFilm (19s)
+✔ [2215/2279] Built Casimir.Mesh (19s)
+✔ [2523/2541] Built Casimir.SecantsWidth (30s)
+✔ [2525/2541] Built Casimir.Limit (30s)
+✔ [2529/2541] Built Casimir.Wall (39s)
+✔ [2531/2541] Built Casimir.Strict (39s)
+✔ [2535/2541] Built Casimir.WallCompare (38s)
+✔ [2536/2541] Built Casimir.Order (38s)
+✔ [2537/2541] Built Casimir.Overlap (22s)
+✔ [2538/2541] Built Casimir.Screen (22s)
+✔ [2539/2541] Built Casimir.Clip (23s)
+✔ [2540/2541] Built Casimir (23s)
+Build completed successfully (2541 jobs).
+Adding PinOdds, Spin and Power
+✔ [2668/2672] Built Casimir.PinOdds (24s)
+✔ [2669/2672] Built Casimir.Power (24s)
+✔ [2670/2672] Built Casimir.Spin (22s)
+✔ [2671/2672] Built Casimir (20s)
+Build completed successfully (2672 jobs).
+Adding UniformGap and rebuilding the root module
+✔ [2671/2673] Built Casimir.UniformGap (25s)
+✔ [2672/2673] Built Casimir (6.5s)
+Build completed successfully (2673 jobs).
+Rebuild with the midpoint module from cached dependencies
+✔ [2672/2674] Built Casimir.Midpoint (30s)
+✔ [2673/2674] Built Casimir (32s)
+Build completed successfully (2674 jobs).

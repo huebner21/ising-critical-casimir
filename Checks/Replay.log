@@ -1,0 +1,12 @@
+Kernel replay passed for 23 modules and 442 safe declarations.
+Checked target Casimir.Limit.film_amplitudes
+Checked target Casimir.Strict.log_gap
+Checked target Casimir.Spin.gibbs
+Checked target Casimir.Screen.rare_increment
+Checked target Casimir.Screen.rare_collar
+Checked target Casimir.Screen.screening_power
+Checked target Casimir.Clip.observation_cauchy
+Checked target Casimir.Secants.uniform_ratio
+Checked target Casimir.Midpoint.agreement_reweight
+Checked target Casimir.Midpoint.force_comparison
+Checked target Casimir.Midpoint.amplitude_ratio
