@@ -49,19 +49,19 @@
 \href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
 \vspace{10pt}
 \begin{abstract}
-Monte Carlo simulations of critical Ising films suggest that opposite fixed walls repel about seven times as strongly as like walls attract. For the zero-field nearest-neighbour Ising model on the simple cubic lattice we prove a lower bound of $4/3$ on the limiting ratio. The key inequality holds at every ferromagnetic coupling. The excess of repulsion over attraction at separation $d$ is at least the sum of the repulsions at $2d$ and $2d+1$. We obtain it by folding a film with opposite walls about its middle layer. At criticality two spatial estimates suffice to prove that the excess and both magnitudes have order $d^{-3}$, with a strict relative margin uniform in $d$. Using results on the critical spin field, we establish convergence of the rescaled forces for like walls, opposite walls and periodic boundaries. No critical exponent is assumed.
+At the critical point of the simple cubic Ising model, the Casimir force per unit area decays as $d^{-3}$ with film thickness $d$. We prove this law at zero bulk field for fixed walls of either relative orientation and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation, and the difference between the two magnitudes obeys the same inverse-cube law. To establish two-sided bounds we express the forces as differences of convex residual free energies. We then compare films at different lattice spacings using recent results on the bulk spin field. This comparison shows that multiplying each force magnitude and the excess repulsion by $d^3$ gives a positive, finite limit. Finally, by reflecting one vertex of a tetrahedron of four spins, we prove that the limiting ratio of repulsion to attraction exceeds $4/3$.
 \end{abstract}
 
-\section{A strict force inequality at every thickness}
-A critical magnet confined between two walls exerts a force on them even after the bulk pressure is subtracted \cite{FG,DD}. In simulations of three-dimensional films, reversing one of two like walls at criticality changes the sign of this Casimir force and increases its magnitude roughly sevenfold \cite{VG2,Has}. We give a quantitative comparison directly on the lattice. It bounds the limiting ratio below by $4/3$ and also gives a strict inequality at each finite thickness. The numerical size of the optimal uniform bound remains open.
+\section{Critical forces and their amplitudes}
+Finite-size scaling predicts that doubling the thickness of a three-dimensional critical film reduces the Casimir force per area by a factor approaching eight \cite{FG,DD}. In an Ising film the walls attract if they favour the same spin and repel if they favour opposite spins. What happens when we average these two signed forces? Even if both obey the inverse-cube law, their leading terms could cancel. We show that the average stays repulsive and retains the same power of the thickness.
 
-\paragraph{Model and force.}
-At zero bulk field the weight is $\exp(K\sum_{\{i,j\}}\sigma_i\sigma_j)$ on the simple cubic lattice, with each nearest-neighbour bond counted once. Write $p_\infty$ for the bulk log partition function per site. The transverse area is $W^2$. Two faces $d$ bonds apart carry fixed spins of like $(++)$ or opposite $(+-)$ signs. For periodic boundaries $(\per)$ the normal period is $d\ge3$. Set
+\paragraph{Model and sign convention.}
+On the simple cubic lattice we give a spin configuration weight $\exp(K\sum_{\{i,j\}}\sigma_i\sigma_j)$, with each nearest-neighbour bond counted once and no bulk field. Two fixed layers of transverse area $W^2$ lie $d$ bonds apart and carry like $(++)$ or opposite $(+-)$ spins. We also consider periodic boundaries $(\per)$ with normal period $d\ge3$. Writing $p_\infty$ for the bulk log partition function per site, we set
 \[
  q_b(d)=\lim_{W\to\infty}W^{-2}\log Z_b(W,d),\qquad
  \Fac_b(d+\tfrac12)=q_b(d+1)-q_b(d)-p_\infty .
 \]
-Bounded seam costs give the same limit for free and periodic transverse sides. The force, in units of $k_{\rm B}T$ per transverse lattice area, is positive for repulsion. Write
+At fixed $d$ the transverse seams cost $O(Wd)$ in the log partition function, so free and periodic sides give the same limit. We measure the force in units of $k_{\rm B}T$ per transverse lattice area, taking repulsion as positive. We compare the magnitudes
 \[
  \mathcal A_d=-\Fac_{++}(d+\tfrac12),\qquad
  \mathcal R_d=\Fac_{+-}(d+\tfrac12),\qquad
@@ -69,110 +69,95 @@ Bounded seam costs give the same limit for free and periodic transverse sides. T
 \]
 
 \begin{thm}[Critical film forces]\label{main}
-At $K=K_c$, assume the two spatial estimates of Section~\ref{inputs}. There is a constant $\delta>0$ such that
-\[
- \mathcal R_d\ge(1+\delta)\mathcal A_d>0\quad(d\ge1).
-\]
-As $d\to\infty$,
+At $K=K_c$, the two spatial estimates of Section~\ref{inputs} imply
 \[
  \mathcal A_d\asymp\mathcal R_d\asymp\mathcal P_d
- \asymp\mathcal R_d-\mathcal A_d\asymp d^{-3}.
+ \asymp(\mathcal R_d-\mathcal A_d)\asymp d^{-3}
+ \qquad(d\to\infty).
 \]
-If the two observation properties of Section~\ref{noise} also hold, then for some $0<a_+<a_-$ and $0<a_p<\infty$,
+Here each quantity lies between positive constant multiples of $d^{-3}$ for large $d$. Moreover, there is a $\delta>0$ such that $\mathcal R_d\ge(1+\delta)\mathcal A_d>0$ for every $d\ge1$.
+
+Under the observation hypotheses of Section~\ref{noise} there exist finite positive $a_+,a_-,a_p$ such that
 \[
- d^3(\mathcal A_d,\mathcal R_d,\mathcal P_d)\longrightarrow 2(a_+,a_-,a_p),\qquad \frac{a_-}{a_+}\ge\frac43 .
+ d^3(\mathcal A_d,\mathcal R_d,\mathcal P_d,\mathcal R_d-\mathcal A_d)
+ \longrightarrow 2(a_+,a_-,a_p,a_--a_+),
+ \qquad a_-/a_+\ge 4/3 .
 \]
+If the bulk hypotheses of Section~\ref{alternative} and Appendix~\ref{strictfour} also hold, then $a_-/a_+>4/3$.
 \end{thm}
 
-Here $\asymp$ bounds a ratio above and below by positive constants for all sufficiently large $d$. The first two conclusions require no continuum limit. The factor $4/3$ bounds the limiting ratio.
-
-\subsection{Wall reversal and the difference of the forces}
-Theorem~2 of \cite{K} bounds the cost per unit area of reversing a wall, $f_d=q_{++}(d)-q_{+-}(d)\asymp d^{-2}$, with a perimeter error at finite width. Even knowing $f_d$ exactly at every thickness would leave the asymmetry undetermined. Indeed,
+\subsection{What wall reversal measures}
+The distinction between two measurements explains why the separate forces require an argument of their own. The cost per area of reversing a wall is $f_d=q_{++}(d)-q_{+-}(d)$. Theorem~2 of \cite{K} gives $f_d\asymp d^{-2}$ with a perimeter error at finite width. Taking its thickness difference and, separately, averaging the signed forces gives
 \[
- f_d-f_{d+1}=\mathcal R_d+\mathcal A_d,
- \qquad
- \Fac_{+-}(d+\tfrac12)+\Fac_{++}(d+\tfrac12)=\mathcal R_d-\mathcal A_d .
+ f_d-f_{d+1}=\mathcal R_d+\mathcal A_d,\qquad
+ \tfrac12(\Fac_{+-}+\Fac_{++})(d+\tfrac12)
+       =\tfrac12(\mathcal R_d-\mathcal A_d).
 \]
-The sum of the magnitudes gives no positive lower bound for their difference. In fact, above the critical temperature and at separations much larger than the bulk correlation length, the leading odd transfer mode predicts equal and opposite forces \cite[(69)--(70)]{Has12}.
+Knowing the first combination leaves open whether the second has a leading term. Cancellation occurs in a familiar approximation away from criticality. Above the critical temperature and at separations much larger than the bulk correlation length, the leading odd transfer mode gives equal and opposite forces \cite[(69)--(70)]{Has12}.
 
-To isolate the difference we take the product of the two normalized wall probabilities. Its negative logarithm per unit area is convex and has one-layer drop $\mathcal R_d-\mathcal A_d$. The quantitative step is to divide the product by the normalized probability for opposite walls twice as far apart. The quotient is the probability of an all-plus middle layer in a film with opposite ends, divided by its stationary probability. It increases with thickness. Section~\ref{folding} proves
+To isolate the difference, we ask how much it costs to fix the middle layer of a film whose ends carry opposite spins. The probability of this event is a ratio of three partition functions. Integrating a spin inequality of van Beijeren \cite[\S4, (6a), (7b)]{vB} gives a comparison of these probabilities at consecutive thicknesses. Taking logarithms yields
 \[
- \mathcal R_d-\mathcal A_d\ge\mathcal R_{2d}+\mathcal R_{2d+1}
+ \mathcal R_d-\mathcal A_d\ \ge\ \mathcal R_{2d}+\mathcal R_{2d+1}
  \qquad(d\ge1,\ 0\le K<\infty).
 \]
-If the two critical magnitudes are asymptotic to positive constants times $d^{-3}$, the two terms on the right together retain one quarter of the repulsive amplitude. This yields $4/3$ without any estimate of the constants in the spatial inequalities. Establishing the asymptotics is a separate part of the proof.
+The right side explains the factor $4/3$. When $d^3\mathcal R_d$ has a positive limit, the two terms together retain one quarter of it. To exclude equality in the resulting amplitude bound, Appendix~\ref{strictfour} shows that the extra cost of fixing the middle layer has a positive contribution of order $d^{-2}$ per area. The numerical factor pertains only to the limit.
 
-\subsection{Comparison with Monte Carlo estimates}
-Write $\Delta_b$ for the coefficient of $d^{-2}$ in the reduced residual free energy per area and $\theta_b(0)$ for the coefficient of $d^{-3}$ in the signed force. In our convention
-\[
- (\Delta_{++},\Delta_{+-},\Delta_{\per})=(-a_+,a_-,-a_p),\qquad
- \theta_b(0)=2\Delta_b .
-\]
-Hasenbusch counts $L_0$ interior layers, so $d=L_0+1$ for fixed walls \cite[\S II.A]{Has}. A bounded shift leaves the leading coefficients unchanged.
+\subsection{From bounds to limits}
+The proof has two steps. In Sections~\ref{inputs} and~\ref{strict} we estimate each residual free energy separately. Packing correlated blocks gives a lower bound for attraction, and the second moment of the joint density of two layers gives the periodic residual. Convexity turns the resulting $d^{-2}$ bounds into $d^{-3}$ bounds for the forces. This step requires neither a continuum limit nor an assumed value of a critical exponent.
 
-\begin{table}[ht]
-\centering\small
-\caption{Published Monte Carlo estimates at bulk criticality. Parentheses give the authors' uncertainties. The first two rows estimate the individual forces. The next two measure the cost of reversing a wall.}\label{tab:mc}
-\smallskip
-\begin{tabular}{@{}llrl@{}}
-\toprule
-Model & Quantity & Estimate & Source\\
-\midrule
-Ising & $\theta_{++}(0),\ \theta_{+-}(0)$ & $-0.75(6),\ 5.42(4)$ & \cite[p.~13]{VG2}\\
-Improved Blume--Capel & $\theta_{++}(0),\ \theta_{+-}(0)$ & $-0.820(15),\ 5.613(20)$ & \cite[(50)--(51)]{Has}\\
-Ising & $\Delta_{+-}-\Delta_{++}$ & $3.200(5)$ & \cite[(37)]{Has12}\\
-Improved Blume--Capel & $\Delta_{+-}-\Delta_{++}$ & $3.208(5)$ & \cite[(40)]{Has12}\\
-Ising & $\Delta_{\per}$ & $-0.1531(4)$ & \cite[Table II]{Per}\\
-\bottomrule
-\end{tabular}
-\end{table}
+Two-sided bounds still allow oscillations of the scaled forces. To rule them out, Section~\ref{noise} compares films at any two sufficiently large integer separations. Fixing an entire plate is an increasingly rare event, so weak convergence of the bulk spin field gives little direct information about its probability. We instead predict the event from noisy observations around the plate. On a second lattice the same predictions can be bounded by fixing spins on slightly larger sets. The change in geometry can be chosen to realize every target separation, and its cost can be controlled uniformly in the transverse area.
 
-The first row of Table~\ref{tab:mc} gives a central estimate of $5.42-0.75=4.67$ for the excess repulsion in scaled units, and a magnitude ratio of about $7.23$. The second gives $4.793$ and $6.85$ for the improved Blume--Capel model. These fits treat finite thickness differently \cite[\S IV.A]{Has12}. Hasenbusch's Ising estimate $3.200(5)$ in the third row measures $a_-+a_+$. It corresponds to $6.400(10)$ for the scaled \emph{sum} of the magnitudes. Theorem~\ref{main} gives $2(a_--a_+)\ge a_-/2$ for the scaled \emph{difference} in the Ising model. The simulations supply no input to the proof.
+The spatial estimates come from \cite{K}. For the observation step we give two routes, using either Huang \cite{H} or the results and formal sources of Chang, Liu, Ma and Xu \cite{I,II,Source}. These are recent preprints. Section~\ref{alternative} develops the second route, which also supplies the bulk inputs for the strict inequality in Appendix~\ref{strictfour}. Section~\ref{wall} extends the force limits to a class of nonuniform surface fields and bonds in the same bulk model. Section~\ref{companion} compares the results with simulations and describes the scope of the Lean companion \cite{Comp}.
 
-A further numerical check uses a wall divided into equal plus and minus halves opposite a homogeneous plus wall. In the iterated film limit its force is exactly the mean of the two homogeneous forces. Indeed, at fixed $d$ cutting the halves apart changes only $O(Wd)$ bonds, at cost $O(KWd)$ in log partition. Divide by $W^2$, take the width limit and subtract the corresponding identity at $d+1$. This argument also applies to the spin-one model at fixed coupling. It concerns a macroscopic step, outside the uniform-sign hypothesis of Section~\ref{wall}.
+\subsection{Relation to earlier work}
+\paragraph{Reflection and pinning.}
+Van Beijeren \cite[\S4]{vB} used the inequalities of Lebowitz \cite{Leb} to prove that the magnetization of the middle layer varies monotonically with thickness. See also Aizenman \cite[Appendix F]{MA}. Section~\ref{folding} applies that argument to the probability of fixing the \emph{whole} layer. The summed comparison needed for $a_-/a_+\ge4/3$ also follows from Ding, Song and Sun \cite[Theorem~1.1]{DSS}. We use a mixed-field inequality of Klein and Yang \cite{KY} to establish convexity of the residual difference. None of these sign arguments by itself estimates how much of the difference survives in the limit.
 
-For the improved Blume--Capel model at crystal field $0.655$, the step geometry therefore probes $D=(\theta_{+-}(0)+\theta_{++}(0))/2$. Parisen Toldin, Tr\"ondle and Dietrich \cite[(13), Table~1]{Step} report extrapolations $2.398(5),2.406(11),2.41(2)$ for minimum thicknesses $8,12,16$. Combining them with $S=\Delta_{+-}-\Delta_{++}=3.208(5)$ from \cite[(40)]{Has12} gives $(S+D)/(S-D)\simeq 6.92,7.00,7.04$, respectively. These are ratios calculated from the published central values. Their spread illustrates sensitivity to the fit range and supplies no error bound for the Ising ratio.
+\paragraph{Changing scale.}
+Goel \cite[Proposition~4.5 and Appendix D]{Surface} bounds the cost of reversing a wall near criticality by fixing successive patches. His analysis of the massive limit also uses a diagonal transfer sum and doubling of the transverse periods \cite[\S\S4.3--4.4]{Mass}. We use the cut estimate of \cite{K} for three separate statistics at criticality and take their area limits before passing to the forces.
 
-\subsection{Existence of amplitudes and dependence on the surfaces}
-Two-sided bounds still allow oscillations in a scaled force. To prove convergence we compare films at any two sufficiently large separations. The rare event that every spin on a plate is fixed cannot be read directly from a weak limit of the bulk spin field. Instead we observe spins in a shell around the plate through Gaussian noise. This lets us transport the effect of fixing a wall from one lattice spacing to another. A second moment of the joint density of two layers treats periodic boundaries by the same method.
+The closest precedent for comparing lattice spacings is Huang's proof of strong convergence of the centred joint density of a cube and a separated exterior \cite[Theorem~16.5]{H}. Several ingredients already appear there. Lemma~14.5 treats the cost of extreme assignments by splitting a set into patches, and Theorem~14.9 approximates hard pins on a cube or its boundary by finite fields. The argument for Lemma~15.7 covers rare assignments, while the proof preceding (16.17) uses two noisy predictions to obtain a uniform approximation. A related estimate for information between separated regions uses patches on a separator \cite[Theorem~19.1]{H}.
 
-Section~\ref{wall} gives a further consequence within the same bulk Ising model. The limiting forces are unchanged for spatially varying surface fields and bonds satisfying an explicit local inequality, with one field sign per face. Even the pattern may vary with thickness if the two films in each force difference use the same pattern. We make no assertion that the amplitudes coincide across different bulk models.
+For the film we need to turn this uniform approximation into an inequality between \emph{different} lattices. We compare the predictions for constant wall assignments with the largest and smallest spin configurations on the receiving lattice. The periodic case uses the same geometry with a second moment. In both cases the control of the wall positions and the perimeter error is what allows us to take a limit per unit area.
 
-\paragraph{Inputs and verification.}
-The spatial estimates come from \cite{K}, which includes an alternative proof from two-point and plus-boundary bounds. Section~\ref{noise} obtains the observation properties from Huang \cite{H}. Section~\ref{alternative} derives them from results of Chang, Liu, Ma and Xu \cite{I,II,Source}, including a local screening estimate in their Lean sources. These results are recent preprints. We specify the inputs so that the force estimates and the convergence argument can be assessed separately. Our own Lean companion \cite{Comp} verifies selected steps under explicit hypotheses. Section~\ref{companion} identifies the formal statements.
+\paragraph{Continuum and lattice comparisons.}
+Reflection positivity implies attraction for mirror objects \cite{Bachas}. For conformal defects with energy density $-E_{ij}/d^2$, the inequalities in \cite[Appendix E]{DKPW} and \cite[Theorem~3.2]{KRS} give $E_{+-}\le E_{++}=E_{--}$ for spin-reversed walls. In our signs this reads $-a_-\le a_+$, leaving the ratio of the two positive magnitudes open. The holographic proposal of \cite{Miao} compares a Casimir coefficient with a displacement-operator normalization.
 
-\paragraph{Relation to other work.}
-The lattice difference convention has a precedent in \cite{VG}. For variable surface fields and disorder see \cite{VMD,Dis}. See \cite{Per} for periodic boundaries and \cite{Hucht} for aspect-ratio effects. The infinite-area film differs from a cube or a twisted torus \cite{Matos}. Exact strip calculations and rigorous finite-size corrections are available in two dimensions \cite{AM,GM}.
-
-Reflection positivity gives a general mechanism for attraction between mirror bodies \cite{Bachas}. Comparing the magnitudes for two different wall conditions requires an additional argument. In Section~\ref{strict} we use the mixed-field comparison of Klein and Yang \cite{KY,Leb} to prove convexity for the product. Van Beijeren's reflection inequalities for an interface \cite[\S4]{vB} underlie the comparison at doubled distance. See also Aizenman \cite[Appendix F]{MA}. The step here is to express the probability of pinning the whole middle layer in terms of three film partition functions and take its thickness difference.
-
-Goel gives a patchwise upper estimate for a slab \cite[Proposition 4.5]{Surface} and uses a related diagonal transfer sum \cite[Lemmas 4.3--4.4]{Mass}. We adapt the lateral cut argument of \cite{K} to the two wall probabilities separately and to the periodic second moment. Huang's information bound \cite[Theorem 19.1]{H} concerns quantum mutual information in a transfer plane. Our periodic statistic is the classical order-two divergence of two separated layers.
+The lattice difference used here is standard in simulations \cite{VG}. For aspect ratios see \cite{Hucht}, and for surface fields and disorder see \cite{VMD,Dis}. Matos \cite[(1.2)]{Matos} studies the slab limit of the difference between twisted and periodic free energies. A twist changes the bonds across a seam, whereas our comparison reverses a fixed wall. Exact strip calculations and rigorous finite-size corrections are available in two dimensions \cite{AM,GM}. The magnitude ratio is $23$ in the two-dimensional strip \cite[(71)]{NN} and $4$ in the competing-wall mean-field theory \cite[(15)]{DVD}. Neither value determines the ratio on the simple cubic lattice.
 
 \section{Spatial inputs and finite-width reduction}\label{inputs}
-\paragraph{Separated assignments.} For sets $I,J$ at distance at least $r$ with $\operatorname{diam} I\le Cr$, the joint probability of any assignments divided by the product of their marginal probabilities lies between $B^{-1}$ and $B$, with $B=B(C)$, in a finite cubic subgraph at $K$ with any previous pins. This is the form of \cite[Lemma 3]{K} used here. Take the maximum norm. We use its local version too. If two laws agree in their specification out to distance $r$ from such a patch, condition on the common separating shell. The patch probability given any shell is comparable to its free-box value, with all earlier interior pins retained. Average separately over either exterior law. This argument also applies in a local lift and in the bulk or cylinder limit. All cylinder arguments below can use free transverse sides.
+We work at $K=K_c$ and measure distances in the maximum norm. Two spatial estimates will play different roles. The first bounds the cost of changing boundary conditions, even after some spins have been fixed. The second ensures that two blocks a distance comparable to their size apart still have appreciable correlation.
+\paragraph{Separated assignments.}
+Suppose $I,J$ are at distance at least $r$ and $\operatorname{diam} I\le Cr$. In any finite subgraph of the cubic lattice, with arbitrary earlier pins outside $I\cup J$, the joint probability of any assignments on $I,J$ divided by the product of their marginal probabilities lies in $[B^{-1},B]$ for a constant $B=B(C)$ \cite[Lemma~3]{K}.
 
-\paragraph{Correlated blocks.} In a free cube of radius $R$, the spin sums in two interior blocks of side $m=\lfloor\delta R\rfloor$ displaced by $3m$ in the normal direction have correlation at least $c>0$, for fixed small $\delta$ and large $R$ \cite[Lemma 4]{K}. Both blocks are in the central half of the cube. One may use Huang \cite[Corollary 14.10]{H} and Goel \cite[Lemma 4.2]{G} for these two inputs, or the alternative argument in \cite[Appendix A]{K}. The latter route uses estimates from \cite{I,Source}. It gives these spatial inputs independently of the observation argument.
+A useful consequence is local comparison. Suppose two systems have the same interactions and pins out to distance $r$ from a patch of diameter at most $Cr$. Condition on a common separating shell. The probability of the patch assignment given the shell spins is comparable to its value in a free box with the earlier interior pins retained. Averaging over either exterior law preserves this comparison. The same argument applies in a local lift of a periodic box and in the bulk or cylinder limit. We use free transverse sides unless otherwise specified.
 
-\subsection{Three statistics}
+\paragraph{Correlated blocks.}
+In the free cube of radius $R$ centred at the origin take the blocks $\{0,\ldots,m-1\}^3$ and its translate by $3me_1$, with $m=\lfloor\delta R\rfloor$. For a fixed sufficiently small $\delta>0$ both blocks lie in the central half of the cube. For all large $R$ the correlation coefficient of their spin sums is bounded below by a constant $c>0$ \cite[Lemma~4]{K}.
+
+These two inputs follow from Huang \cite[Corollary~14.10]{H} and Goel \cite[Lemma~4.2]{G}, respectively. The alternative argument in \cite[Appendix A]{K} obtains both from estimates in \cite{I,Source}, independently of the observation argument below.
+
+\subsection{Three statistics of a pair of layers}
+To remove the surface terms before comparing film thicknesses, we view both walls as events in a stationary cylinder. With fixed walls we measure the change in probability of one assignment when the other is imposed. For periodic boundaries we instead sum over all assignments.
 Let $X_j$ be the layer chain in a stationary cylinder. For the transverse bond sum $H$, its symmetric transfer matrix, Perron data, stationary law and kernel are
 \[
  T_{uv}=e^{K[H(u)/2+u\cdot v+H(v)/2]},\qquad
  T\psi=\lambda\psi,\quad\|\psi\|_2=1,\quad
  \pi_u=\psi_u^2,\quad P_{uv}=T_{uv}\psi_v/(\lambda\psi_u).
 \]
-The single-site transfer kernel has eigenvalues $2\cosh K,2\sinh K>0$, so $T$ is positive definite by tensorization and diagonal congruence. $P$ is reversible. For any two disjoint spin sets $A,B$ write $p_i,q_j$ for assignment probabilities and $r_{ij}$ for the joint density relative to their product. Define
+The single-site transfer matrix has eigenvalues $2\cosh K,2\sinh K>0$. Taking tensor products and then a diagonal congruence proves positive definiteness of $T$, and the symmetry of $T$ makes $P$ reversible. For disjoint spin sets $A,B$ let $p_i,q_j$ be the probabilities of assignments $i,j$ and put $r_{ij}=\Prob(A=i,B=j)/(p_iq_j)$. The three statistics we need are
 \begin{align*}
  G_+(A,B)&=\log r_{+,+},&
  G_-(A,B)&=-\log r_{+,-},&
  \D(A,B)&=\log\sum_{ij}p_iq_jr_{ij}^2 .
 \end{align*}
-Here a sign means a constant assignment. The signed log ratios are nonnegative by spin FKG. The last statistic is order-two R\'enyi divergence from independence. For full layers at distance $n$, put $H_W^b(n)$ equal to these three statistics in the order $b=+,-,p$. Reversal gives $\psi_+=\psi_-$. Consequently
+A sign denotes a constant assignment. Spin FKG makes the two signed logarithms nonnegative, and $\D$ is the order-two R\'enyi divergence from independence. For full layers at distance $n$ denote these statistics by $H_W^b(n)$, with $b=+,-,p$, respectively. Spin reversal gives $\psi_+=\psi_-$, so reversibility yields
 \begin{equation}\label{layer}
  r_{+,s}=\frac{(T^n)_{+,s}}{\lambda^n\psi_+^2},
  \qquad
  \exp H_W^p(n)=\sum_{u,v}\pi_u(P^n_{uv})^2/\pi_v=\tr P^{2n}.
 \end{equation}
-In particular the period here is twice the separation of the two layers.
+The trace closes a path of length $2n$. This factor of two will enter the conversion between the periodic residual and its amplitude.
 
 \begin{lem}[Area comparison]\label{cut}
 For each statistic and fixed $n\ge1$ there is $h_b(n)$ such that for $W\ge8n$
@@ -182,19 +167,19 @@ For each statistic and fixed $n\ge1$ there is $h_b(n)$ such that for $W\ge8n$
 The same estimate holds for two square patches of side $W$ at separation $n$ in the infinite bulk. Also $0\le h_b(n)\le C/n^2$.
 \end{lem}
 \begin{proof}
-Reveal one layer in patches of diameter $O(n)$, comparing its probabilities with and without the other layer assigned. There are $O((W/n)^2)$ steps. This bounds $|\log r|$ by $C(W/n)^2$, hence all three quantities by the same order.
+First reveal one layer in patches of diameter $O(n)$, comparing its probabilities with and without the other layer assigned. Each of the $O((W/n)^2)$ steps changes the log ratio by a bounded amount. Thus $|\log r|\le C(W/n)^2$, which bounds all three statistics by the same order.
 
-Cut the transverse square of a $kW$ cylinder into $k^2$ squares. First drop a rim of width $n$ on both observed layers of every tile. Restoring a patch $E$ in the first layer costs $O(1)$ in either signed log ratio, comparing assignment probabilities with and without the second layer, given earlier first-layer pins. For $\D$, each term indexed by $i,j$ before restoration is multiplied by
+To control the effect of lateral boundaries, divide the transverse square of a $kW$ cylinder into $k^2$ tiles of side $W$. Before cutting the bonds, omit a rim of width $n$ from both observed layers in every tile. Restoring a patch $E$ on the first layer costs $O(1)$ in either signed log ratio by comparison with and without the second layer assigned, keeping the earlier first-layer pins. In the sum defining $\exp\D$, restoration multiplies the summand with old labels $i,j$ by
 \[
  \sum_e\frac{\Prob(E=e\mid i,j)^2}{\Prob(E=e\mid i)}\in[1,B]
 \]
 by Cauchy--Schwarz and the separated-assignment bound. The same applies with the two layers exchanged. The total rim cost is $O(k^2 W/n)$.
 
-Compare the remaining joint and marginal assignments before and after the cuts by revealing in bands of lateral distance $[r,2r)$, $r=n,2n,4n,\ldots$ from the tile rim's outer edge. Each band fits in four strips, requiring $O(W/r)$ patches of diameter at most $r/10$, with bounded scales adjusted. In each patch use the local comparison with common previous pins, including any pins on the opposite layer. The sum of the costs per tile is $O(W/n)$. Uniform multiplicative comparison of each assignment compares every positive summand in $\exp\D$. The cut statistics add by independence, giving
+Away from the omitted rims, compare the joint and marginal assignment probabilities before and after the cuts by revealing in bands at lateral distances $[r,2r)$ from the tile boundary, with $r=n,2n,4n,\ldots$. Each band fits in four strips, requiring $O(W/r)$ patches of diameter at most $r/10$ with an adjustment at bounded scales. Local comparison applies with common earlier pins, including any pins on the opposite layer. Summing over bands gives a cost $O(W/n)$ per tile. Because every term in $\exp\D$ is positive, uniform multiplicative bounds pass to the sum. The cut statistics add by independence, giving
 \[
  |H_{kW}^b(n)-k^2H_W^b(n)|\le Ck^2W/n.
 \]
-Comparing sides $W,V$ at side $WV$ proves the limit and error by the Cauchy criterion. A single cut from the bulk to a free cylinder uses the identical rim and band estimates.
+After division by $(kW)^2$, comparison of widths $W$ and $V$ through their common multiple $WV$ proves the Cauchy criterion and the claimed error. A single cut from the bulk to a free cylinder uses the same rims and bands.
 
 We will also use an interior variant. If both observations have thickness $O(n)$ and are at least $n$ inside the sides of a cylinder of width $W$, their statistics in the bulk and the cylinder differ by $O(W/n)$. No rim is needed. The same bands suffice because their patch sizes are at least of order $n$ and the thickness requires only a bounded number of extra pieces per patch.
 \end{proof}
@@ -206,35 +191,37 @@ For later use, the same perimeter error after area normalization, $O(1/(Wd))$ fo
 The second layer marginal agrees with the first by stationarity. Here $B_0$ is a uniform comparison constant. This diagonal statistic is used only for the finite-width error.
 
 \section{Convexity and the strict force comparison}\label{strict}
-Tiling by columns of side $W$ costs $O(W^{-1})$ in pressure per site, so $W^{-2}\log\lambda\to p_\infty$. The two terminal half weights omitted from $(T^d)_{+,s}$ are independent of $d$. Subtracting consecutive logarithms in \eqref{layer} therefore gives
+The quantities in Lemma~\ref{cut} become forces upon taking one forward difference. To check the pressure subtraction, tile the bulk by columns of side $W$. Removing their seams costs $O(W^{-1})$ in pressure per site, so $W^{-2}\log\lambda\to p_\infty$. The two terminal half weights omitted from $(T^d)_{+,s}$ are independent of $d$. Subtracting consecutive logarithms in \eqref{layer} therefore gives
 \begin{align}
  -\Fac_{++}(d+\tfrac12)&=h_+(d)-h_+(d+1),&
  \Fac_{+-}(d+\tfrac12)&=h_-(d)-h_-(d+1).\label{dif}
 \end{align}
 In particular $q_{++}(d)-dp_\infty-h_+(d)$ and $q_{+-}(d)-dp_\infty+h_-(d)$ are independent of $d$. These constants are the same, since $q_{++}(d)-q_{+-}(d)=h_+(d)+h_-(d)$ by \eqref{layer}. This identifies the signed residual free energies after removal of the common surface term.
-Put $u_d=q_{\per}(d)-dp_\infty$. Then $u_{2n}=h_p(n)$ and $-\Fac_{\per}(d+\tfrac12)=u_d-u_{d+1}$. Positivity of the spectrum makes $W^{-2}\log\tr P^d$ nonnegative, decreasing and convex by the log-sum-exp formula. These properties pass to $u$.
+Put $u_d=q_{\per}(d)-dp_\infty$. Then $u_{2n}=h_p(n)$ for $n\ge2$ and $-\Fac_{\per}(d+\tfrac12)=u_d-u_{d+1}$. Positivity of the spectrum makes $W^{-2}\log\tr P^d$ nonnegative, decreasing and convex by the log-sum-exp formula. These properties pass to $u$.
 
-Write $a_d^s=(T^d)_{+,s}$. In the length-$d$ bridge with endpoints $+,s$,
+For the fixed walls, convexity comes from comparing bridges of consecutive lengths. Write $a_d^s=(T^d)_{+,s}$. In the length-$d$ bridge with endpoints $+,s$, insertion of one layer gives
 \[
  \frac{a_{d+1}^s}{a_d^s}=\E_{+,s;d}\frac{(T^2)_{+,X_1}}{T_{+,X_1}}.
 \]
-At $X_1=v$ the integrand is a positive linear combination of $e^{K(w-\mathbf1)\cdot v}$, hence decreasing. In the bridge one step longer, condition on $X_d$. The right endpoint of the old bridge has been lowered for $s=+$ and raised for $s=-$. Monotonicity in the boundary condition makes $\log a_d^+$ convex and $\log a_d^-$ concave. It follows that $h_+$ and $h_-$ are convex.
+At $X_1=v$ the integrand is a positive linear combination of $e^{K(w-\mathbf1)\cdot v}$ and hence decreases with $v$. Now condition the bridge of length $d+1$ on $X_d$. Relative to the shorter bridge, the right endpoint has been lowered when $s=+$ and raised when $s=-$. Monotonicity in the boundary condition therefore makes $\log a_d^+$ convex and $\log a_d^-$ concave. With our choice of signs both residuals $h_+$ and $h_-$ are convex.
 
 \subsection{Comparing the magnitudes}\label{comparison}
-For a finite ferromagnet with no background field write $Z(h)$ for the partition function in field $h$ and put $\Phi(a,b)=\log Z(a+b)+\log Z(a-b)$ for nonnegative vectors $a,b$. We use the classical comparison of Klein and Yang \cite[Theorem 2.1(d), Corollary 2.2(b)]{KY},
+Convexity of the two residuals separately says little about their difference. We control it by varying two nonnegative fields $a,b$ in a finite ferromagnet without a background field. Write $Z(h)$ for the partition function in field $h$ and put $\Phi(a,b)=\log Z(a+b)+\log Z(a-b)$. The comparison of Klein and Yang \cite[Theorem~2.1(d), Corollary~2.2(b)]{KY} gives
 \begin{equation}\label{ky}
  \partial_{a_i}\partial_{b_j}\Phi
  =\Cov_{a+b}(\sigma_i,\sigma_j)-\Cov_{a-b}(\sigma_i,\sigma_j)\le0 .
 \end{equation}
-For clarity, take independent replicas $\sigma,\tau$ with these fields. Their agreement set $D$ has weight $Z_D(2K,2a) Z_{D^c}(2K,2b)$, with induced bonds. Each partition factor is log-supermodular in its set by Griffiths' inequalities. Indeed pad absent vertices by isolated spins, turn on fields and bonds inside the set, use nonnegative mixed derivatives of log partition in these parameters and then nonnegativity of the extra bonds in the union. Padding factors cancel in the lattice condition. Complement preserves log-supermodularity. Given $D$, the two systems are independent. The conditional mean of $\sigma_i+\tau_i$ increases with $D$ and that of $\sigma_j-\tau_j$ decreases, by Griffiths again. Their conditional covariance is zero. FKG for $D$ gives \eqref{ky}.
+We recall the argument because the same decomposition will be used with reflected spins. In two independent replicas $\sigma,\tau$ with fields $a+b,a-b$, the agreement set $D$ has weight $Z_D(2K,2a) Z_{D^c}(2K,2b)$, with induced bonds. Each partition factor is log-supermodular in its set. Indeed, pad absent vertices by isolated spins and switch on the fields and bonds inside the set. Griffiths' inequalities give nonnegative mixed derivatives of log partition in these parameters and nonnegative gains for the extra bonds in the union. The padding factors cancel in the lattice condition, which is preserved by complementation.
 
-Let $C(I,J)=r_{+,+}r_{+,-}$ on pin sets $I,J$ in zero field. Subtract the single-end terms from $\Phi$, i.e.\ take
+Given $D$, the two induced systems are independent. The conditional mean of $\sigma_i+\tau_i$ increases with $D$, whereas that of $\sigma_j-\tau_j$ decreases, again by Griffiths' inequalities. Their conditional covariance vanishes. Applying FKG to $D$ proves \eqref{ky} because the unconditional covariance of this sum and difference is precisely the difference of the two covariances there.
+
+To pass from fields to fixed spins on sets $I,J$, write $C(I,J)=r_{+,+}r_{+,-}$ in zero field and consider the mixed increment
 $\Phi(a,b)-\Phi(a,0)-\Phi(0,b)+\Phi(0,0)$.
 Sending $a,b$ to positive infinity on $I,J$ gives $\log C$. Integrating \eqref{ky} shows $C\le1$ and $C$ decreases under enlarging either set. More precisely, for $I\subset I'$, $J\subset J'$ with $I',J'$ disjoint,
 \[
  C(I',J') C(I,J)\le C(I',J)C(I,J').
 \]
-This passes to the stationary cylinder by finite-volume limits. Use layers $-1,d+1$ and enlarge by layers $0,d$ respectively. Given full facing layers, outer pins cancel from the normalized ratio by the Markov property. Thus $C_d C_{d+2}\le C_{d+1}^2$ for the layer products. In particular
+This inequality passes to the stationary cylinder by finite-volume limits. Take layers $-1,d+1$ and enlarge the two sets by adding layers $0,d$, respectively. Given full facing layers, the outer pins cancel from the normalized ratio by the Markov property. Writing $C_d$ for the layer product at separation $d$ gives $C_d C_{d+2}\le C_{d+1}^2$. Consequently
 \[
  h_\Delta(d)=h_-(d)-h_+(d)=\lim_{W\to\infty} -W^{-2}\log C_d
 \]
@@ -265,7 +252,7 @@ To see why two consecutive separations occur, let $p_d$ be the probability that 
 The end weights cancel. Thus $W^{-2}\log(p_{d+1}/p_d)$ equals the left side of \eqref{mid} minus its right side at width $W$. Increasing the half-length by one increases the denominator's bridge length by two.
 
 \paragraph{Monotonicity of the middle event.}
-We use the reflection argument of van Beijeren \cite[\S4, (6a), (7b)]{vB}, who compared a central spin with a reflected spin difference. In his notation, a nonnegative central field and an antisymmetric field on a reflected pair have a nonpositive mixed derivative of the log partition function. Summing over the layers and integrating in both fields gives the comparison of pinning events below. We include the direct argument to specify the boundary conditions and the central bond weights.
+In van Beijeren's comparison \cite[\S4, (6a), (7b)]{vB}, the covariance of a central spin with a reflected spin difference is nonpositive. Summing over the central layer and the reflected pairs at distance $d$, then integrating the central and antisymmetric fields up to pinning, gives the event comparison we need. We give the equivalent direct proof to make the treatment of the middle bonds explicit.
 
 Begin with the longer bridge, oriented with the plus end at $d+1$. Fold the two halves onto layers $0,\ldots,d+1$. Let $D$ consist of the middle layer and the sites at which the two reflected spins agree. The outermost layer belongs to $D^c$. Represent a pair by its spin on the positive side and its membership in $D$. Conditional on $D$, the spins form two independent ferromagnets on the induced graphs of $D$ and $D^c$. The first has no field, the second has plus pins on the outermost layer. Edges between the two sets cancel. Each surviving bond has strength $2K$, except that bonds within layer zero have strength $K$ because they occur only once.
 
@@ -273,7 +260,7 @@ The law of $D$ is proportional to the product of the two partition functions. It
 \[
  p_d=\Prob(E\mid B)\le\Prob(E)=p_{d+1}.
 \]
-For the first equality the new pins cut off the two outer layers. This proves \eqref{mid} at fixed width and hence in the area limit. For a single transverse site spin reversal followed by reflection gives $p_d=1/2$ at every $d$, so equality can occur.
+For the first equality the new pins cut off the two outer layers. This proves \eqref{mid} at fixed width and hence in the area limit. For a single transverse site spin reversal followed by reflection gives $p_d=1/2$ at every $d$. Equivalently, the chain factors $1\pm(\tanh K)^d$ multiply to $1-(\tanh K)^{2d}$, giving equality. Compare \cite[(2.16), (2.21)]{RZ}.
 
 \paragraph{The numerical factor.}
 At criticality sum \eqref{mid} over all separations from $d$ onwards. The residuals in \eqref{dif} vanish at infinity by Lemma~\ref{cut}. The two terms on the right visit every separation starting at $2d$ exactly once, giving
@@ -284,16 +271,34 @@ As soon as $d^2h_\pm(d)\to a_\pm$ with $a_+>0$, this yields
 \[
  a_--a_+\ge\tfrac14a_-,\qquad \frac{a_-}{a_+}\ge\frac43 .
 \]
-This inference needs only the residual limits. The force limits will identify the same ratio. Inequality~\eqref{mid} compares different separations and does not by itself give a factor $4/3$ at every finite $d$.
+This bounds the limiting ratio. It makes no claim that $\mathcal R_d/\mathcal A_d\ge 4/3$ at finite $d$.
+
+\paragraph{A second proof of the summed bound.}
+One can also use Ding, Song and Sun \cite[Theorem~1.1]{DSS}. In a symmetric cylinder fix opposite spins on the planes at $\pm d$. By reflection and spin reversal the central magnetization is odd in the middle-layer field $t$. Thus their inequality bounds it for $t\ge0$ by the magnetization without the pins at the same field. Integrating from zero to infinity gives $p_d\le\pi_+$ in the stationary limit. Indeed $\log(p_d/\pi_+)=H_W^+(d)-H_W^-(d)+H_W^-(2d)$ by \eqref{layer}. The pointwise bound \eqref{mid} uses the stronger comparison $p_d\le p_{d+1}$.
+
+\paragraph{Strictness at fixed distance.}
+For every $d\ge1$ and $0<K<\infty$ the area limit satisfies $\mathcal R_d>\mathcal A_d>0$. It suffices by \eqref{mid} and Proposition~\ref{allK} to prove positivity of $\mathcal A_d$. With cylinder pressure subtracted, $W^2$ times the attraction is
+\[
+ \log\frac{\Prob(X_0=+\mid X_d=+,X_{d+1}=+)}
+               {\Prob(X_0=+\mid X_{d+1}=+)}.
+\]
+Use the Markov property in the numerator and \eqref{layer}. Expand both probabilities by revealing the sites of layer zero in the same order. For site $i$ condition on the earlier plus pins and on $X_{d+1}=+$. Pinning layer $d$ plus increases the probability of a plus spin at $(0,i)$ by at least the gain from pinning $(d,i)$ alone. This gain is at least the covariance of the two plus indicators. The increase of the log probability is at least as large as the probability increase.
+
+Condition further on all spins outside the vertical segment joining these sites. The conditional means are increasing, so FKG bounds the original covariance below by the average conditional covariance. For each exterior configuration the conditional covariance is the determinant of the normalized two-by-two table of endpoint probabilities of a chain in fields bounded by $6K$. In the unnormalized table each field matrix has determinant one and each bond matrix has determinant $e^{2K}-e^{-2K}$. The chain partition function is at most $2^{d+1}e^{Kd+6K(d+1)}$. Thus each site contributes at least
+\[
+ (e^{2K}-e^{-2K})^d \big/ \big(2^{d+1}e^{Kd+6K(d+1)}\big)^2>0 .
+\]
+This bound survives area normalization and the width limit. It decays exponentially with $d$ and gives no critical power bound.
 
 We now return to $K=K_c$. Since $h_-\ge h_+$ and $h_\Delta(d)\ge h_-(2d)$, it remains to obtain a lower bound of order $d^{-2}$ for $h_+$ to control all three wall residuals.
 
-\subsection{A positive cost for one pair}
-Choose $R=\lceil n/\delta\rceil+R_0$ in the block estimate, so $m\ge n$. Translate the first block $I$ to end at layer zero. The second $J$ starts at $2m+1\ge n$. Embed the free cube in the stationary cylinder, with room on all sides. The cross moment can only increase by Griffiths. Each second moment grows by at most a constant factor by local comparison of the nonnegative squared sums. Thus the centered spin sums $U,V$, each divided by its own standard deviation in the cylinder, satisfy $\E UV\ge c>0$ uniformly.
+\subsection{A lower bound from two correlated blocks}
+For a desired gap $n$ choose $R=\lceil n/\delta\rceil+R_0$ in the block estimate, so $m\ge n$. Translate the first block $I$ to end at layer zero. Its partner $J$ then starts at $2m+1\ge n$. Embedding the free cube well inside the stationary cylinder can only increase the cross moment by Griffiths' inequalities. The individual second moments grow by at most a constant factor, since the nonnegative squared sums are controlled by local comparison of the block marginals. Thus the spin sums $U,V$, each divided by its own standard deviation in the cylinder, are centred and satisfy $\E UV\ge c>0$ uniformly.
 
-By monotonicity and reversal $|\E(U\mid\sigma_J)|\le\E(U\mid J+)$. Cauchy--Schwarz gives $\E(U\mid J+)\ge c$. The likelihood ratio of the law on $I$ given $J+$ to its marginal is increasing by Bayes and ferromagnetic monotonicity. It has mean one, variance at least $c^2$ by testing against $U$, and maximum $r_{+,+}$. Hence $r_{+,+}\ge 1+c^2$.
+This correlation forces a gain even for the specific assignment that fixes both blocks plus. Indeed $|\E(U\mid\sigma_J)|\le\E(U\mid J+)$ by monotonicity and spin reversal. Since $\E V^2=1$, Cauchy--Schwarz gives $\E(U\mid J+)\ge c$. By Bayes' formula the likelihood ratio of the law on $I$ given $J+$ to its marginal is increasing. It has mean one, variance at least $c^2$ by testing against $U$, and maximum $r_{+,+}$. Its second moment is at most that maximum, which proves $r_{+,+}\ge1+c^2$.
 
-\subsection{From one pair to area order}
+\subsection{How the block estimate scales with the area}\label{packing}
+The previous bound concerns one pair of blocks. To obtain a lower bound per area we must impose many such events while controlling the effect of the earlier ones. We first show that a sufficiently large buffer makes the relative error as small as we wish.
 For any assignment event $E$ on a pair or one of its members, enclose it in successive cubic shells $S_j$ of doubling radii, starting with clearance of order $n$. Keep the shells away from free sides. The functions $f_j=\Prob(E\mid\sigma_{S_j})/\Prob(E)$ have mean one and $f_1$ is uniformly bounded. Each conditional law of $\sigma_{S_j}$ given $\sigma_{S_{j+1}}$ dominates $a>0$ times the law on $S_j$ in the free cube ending at $S_{j+1}$. This follows by conditioning the free cube on its boundary and using separated assignments. Spatial separation gives
 \[
  f_{j+1}=\E(f_j\mid\sigma_{S_{j+1}}),\qquad
@@ -301,7 +306,7 @@ For any assignment event $E$ on a pair or one of its members, enclose it in succ
 \]
 Thus after a fixed number of shells, conditioning on any exterior event of positive probability changes the assignment probability by a factor in $[e^{-\epsilon},e^\epsilon]$. This relative bound applies to rare events.
 
-Pack $k\asymp(W/n)^2$ pairs with disjoint such buffers for $W/n$ sufficiently large. Reveal pairs successively. On their unions the error in adding $G_+$ is at most $3k\epsilon$. Choose $3\epsilon<\log(1+c^2)/2$. Enlarge by the full layers $0,n$ and cancel the remaining pins behind those layers. The monotonicity of $G_+$ and Lemma~\ref{cut} give $h_+(n)\ge c'/n^2$. The midpoint bound and the upper bounds of that lemma now imply
+For sufficiently large $W/n$, pack $k\asymp(W/n)^2$ pairs with disjoint buffers and reveal the pairs successively. On their unions the error in adding $G_+$ is at most $3k\epsilon$, since the logarithm involves one joint probability and two marginal probabilities. Choosing $3\epsilon<\log(1+c^2)/2$ preserves at least half the gain from each pair. We may now add the full layers $0,n$ and cancel the remaining pins behind those layers. The monotonicity of $G_+$ and Lemma~\ref{cut} give $h_+(n)\ge c'/n^2$. Combining this with the midpoint comparison and the upper bounds of that lemma yields
 \begin{equation}\label{orders}
  h_+(n)\asymp h_\Delta(n)\asymp h_-(n)\asymp n^{-2}.
 \end{equation}
@@ -314,28 +319,31 @@ Indeed $\E_Q[(r-1)UV]\ge c$ and $\E_Q[U^2V^2]=1$. For the next pair in a sequenc
 
 These collections lie in the past and future of layers $0,n$. They are obtained by separate stochastic maps of those layers with independent randomness. The density after such maps is the conditional expectation of the original density under the product law, so its second moment cannot increase. This proves $h_p(n)\asymp n^{-2}$ upon choosing $\epsilon$ small. Monotonicity of $u$ fills the odd periods.
 
-\paragraph{Discrete differentiation.}
-For a convex sequence $c/d^2\le v_d\le C/d^2$, bound $v_d-v_{d+1}$ from above by the backward drop rate to $\lfloor d/2\rfloor$ and from below by the forward drop rate to $Ad$, choosing an integer $A$ with $C/A^2<c/2$. This gives order $d^{-3}$. If $d^2v_d\to a$, use instead the secants to $\lfloor(1\pm\epsilon)d\rfloor$. After multiplication by $d^3$ they squeeze the limit to $2a$ as $\epsilon\downarrow0$. This proves all order statements, including the strict comparison by applying it to $h_\Delta$. To obtain the factor in Theorem~\ref{main} at \emph{every} separation, take $d_0$ so that $\mathcal R_d-\mathcal A_d\ge c d^{-3}$ and $0<\mathcal A_d\le C d^{-3}$ for $d\ge d_0$. Both $\mathcal A_d$ and $\mathcal R_d-\mathcal A_d$ are nonincreasing by Proposition~\ref{allK}. In particular $\mathcal A_d>0$ also for $d<d_0$, and we may take
+\paragraph{From residuals to forces.}
+The last step uses convexity to control local differences from estimates over much longer intervals. If $c/d^2\le v_d\le C/d^2$ and $v$ is convex, the backward drop per step to $\lfloor d/2\rfloor$ bounds $v_d-v_{d+1}$ from above. The forward drop per step to $Ad$ bounds it from below, where the integer $A$ is chosen so that $C/A^2<c/2$. Both bounds have order $d^{-3}$. If in addition $d^2v_d\to a$, use secants to $\lfloor(1\pm\epsilon)d\rfloor$ instead. After multiplication by $d^3$ the two secant bounds squeeze the scaled forward drop to $2a$ as $\epsilon\downarrow0$.
+
+Applying the order argument to $h_+,h_-,u$ and $h_\Delta$ proves all four inverse-cube bounds in Theorem~\ref{main}. To see why the strict factor extends to every separation, choose $d_0$ so that $\mathcal R_d-\mathcal A_d\ge c d^{-3}$ and $0<\mathcal A_d\le C d^{-3}$ for $d\ge d_0$. Proposition~\ref{allK} makes both $\mathcal A_d$ and $\mathcal R_d-\mathcal A_d$ nonincreasing. Thus $\mathcal A_d>0$ also for $d<d_0$, and we may take
 \[
  \delta=\min\left\{c/C,\ (\mathcal R_{d_0}-\mathcal A_{d_0})/\mathcal A_1\right\}>0 .
 \]
 
 \section{Comparison of different lattice scales}\label{noise}
-The main difficulty is that weak convergence of a spin field need not control a rare event such as pinning every spin on a large plate. We transfer bounded functions of noisy observations instead. The receiving lattice needs only a slightly enlarged region.
+It remains to show that $n^2h_b(n)$ has a limit. We compare two meshes by measuring the same physical regions at the same noise level. The measurement must be precise enough to preserve information about the walls, yet coarse enough that its law is stable when the lattice spacing changes. The two properties below express these requirements.
 
 \subsection{Observation properties for the limit}
-On mesh $1/n$ let $\phi_n$ be constant on the cells $z/n+[0,1/n)^3$, equal to $b_n\sigma_z$ for a positive normalization $b_n$. Use the infinite-volume critical free state. Observe $Y=\mathcal W+\sqrt t\,\phi_n$ on bounded regions, where $\mathcal W$ is Gaussian white noise independent of the spins. Two regions with disjoint interiors use independent noise. We require the following properties for one choice of $b_n$.
+In the infinite-volume critical free state define $\phi_n$ on each cell $z/n+[0,1/n)^3$ to be $b_n\sigma_z$, where $b_n>0$. On a bounded region observe $Y=\mathcal W+\sqrt t\,\phi_n$, with $\mathcal W$ Gaussian white noise independent of the spins. Disjoint interiors give independent noise. We require both properties below for the same choice of normalization.
 \begin{description}
 \item[Observation convergence.] For every fixed finite union of boxes and fixed $t>0$, the data laws are Cauchy in total variation on the same observation space.
-\item[Screening.] Surround a compact square plate on all sides by a fixed box shell with positive clearance. For a finite remote set beyond the shell at fixed positive clearance, and every $\eta>0$, for all sufficiently large fixed $t$ and then all sufficiently large $n$,
+\item[Screening.] Surround a compact square plate on all sides by a fixed box shell with positive clearance. Fix a bounded remote region beyond the shell at positive distance from it. For every $\eta>0$, all sufficiently large fixed $t$ and then all sufficiently large $n$,
 \begin{equation}\label{shield}
  \E_n|\Cov_n(F,L'\mid Y_{\rm shell})|\le\eta
 \end{equation}
-for spin tests on the plate and the remote set with $\E_n|F|,\E_n|L'|\le1$. It suffices to take remote sets in a fixed bounded region. Tests and their finite supports may vary with the mesh.
+for spin tests on the plate and in the remote region with $\E_n|F|,\E_n|L'|\le1$. The threshold may depend on the geometry and $t$ but is uniform over the tests and their finite, possibly mesh-dependent supports.
 \end{description}
 Huang \cite[Theorem 1.1 and Lemma 15.4]{H} gives the first property with his normalization (1.1). Take the observation function $q$ equal to $\sqrt t$ on the union of boxes and zero elsewhere. Convergence of the densities in $L^2$ along convergent subsequences and uniqueness of the field limit give the assertion. For \eqref{shield} see (15.22) and the ensuing mean bound from (15.17) in the proof of his Lemma 15.7. It is important to use the observations \emph{before} binning. Section~\ref{alternative} proves the two properties from another set of inputs.
 
 \subsection{Transporting all assignment ratios at once}
+Following the proof of Huang's Theorem~16.5 \cite{H}, we approximate each assignment ratio by two predictions. The important feature of \eqref{poster} is that the error is uniform over the labels. This will allow us to compare a single fixed wall assignment as well as a sum over all assignments.
 Fix an integer $L\ge10$ and $0<\rho<1/8$. Use the plates $\{0,1\}\times [0,L]^2$ in macroscopic units, taking $Ln$ sites per side on each plate at mesh $1/n$ by omitting the upper edges. Write $A,B$ for the two spin sets. Use disjoint box shells at maximum-norm distances between $\rho/4$ and $\rho/2$ from each closed plate, enclosing its edges as well. Choose $t$ for \eqref{shield} on both shells. Let $Y_A,Y_B$ denote their data, and set
 \[
  F_i=\ind_{\{A=i\}}/p_i,\quad L_j=\ind_{\{B=j\}}/q_j,\qquad
@@ -347,7 +355,7 @@ By \eqref{shield}, replacing $F_i$ in $\E_n F_i L_j$ by $f_i$ costs at most $\et
 \begin{equation}\label{poster}
  \sup_{i,j}|r^{(n)}_{ij}-\E_n f_i(Y_A)g_j(Y_B)|\le 2\eta.
 \end{equation}
-Now evaluate the \emph{same functions}, still constructed on mesh $1/n$, on data from mesh $1/m$. Put $M_{ij}=\E_m f_i g_j$, $u_i=\E_m f_i$ and $v_j=\E_m g_j$. Uniformly over all labels, total variation implies
+We can now change the lattice while keeping the predictors fixed. Evaluate $f_i,g_j$, still constructed on mesh $1/n$, on readings from mesh $1/m$. With $M_{ij}=\E_m f_i g_j$, $u_i=\E_m f_i$ and $v_j=\E_m g_j$, total variation convergence gives
 \[
  |M_{ij}-r^{(n)}_{ij}|\le 2\eta+o(1),\qquad
  |u_i-1|+|v_j-1|=o(1)
@@ -364,7 +372,7 @@ Every cell meeting the corresponding shell in positive volume has its index in t
 \paragraph{The wall statistics.}
 Given the data on one collar, the likelihood at mesh $1/n$ tilts the spins by fields $\sqrt t\,b_n$ times the integrals of the data on the cell intersections. The quadratic term is constant since $\sigma_z^2=1$. Hence we may use versions on every finite vector of readings, with $f_+$ and $g_+$ increasing and $g_-$ decreasing in the integrals by FKG. The formulas and uniform bounds hold at every such vector. At mesh $1/m$ these integrals have signal terms with nonnegative overlap volumes. Averaging over the two independent noises therefore produces functions of the two sets of $m$-spins with the same monotonicities.
 
-For positive increasing weights on two disjoint sets the normalized expectation of their product is at most the $++$ ratio. Indeed condition the first weight on the second set, bound its conditional mean by its value given all plus there, then bound the conditional probability of this plus event given the first set by its all-plus value. With the second weight decreasing, bound the first conditional mean below by that given all minus, then minimize the conditional probability of this minus event at all plus on the first set. Thus
+For positive increasing weights on two disjoint sets the normalized expectation of their product is bounded above by the $++$ ratio. To see this, condition the first weight on the second set. Its conditional mean is largest at the all-plus configuration there. By Bayes' formula the remaining factor is bounded by maximizing the conditional probability of this plus event over the first set, again at all plus. If the second weight is decreasing, the lower bound comes from conditioning the first weight on all minus at the second set and then minimizing the probability of this minus event at all plus on the first set. Thus
 \[
  M_{++}/(u_+v_+)\le r^{(m)}_{++}(A',B'),\qquad
  M_{+-}/(u_+v_-)\ge r^{(m)}_{+-}(A',B').
@@ -381,7 +389,7 @@ Independently sample two labels given their respective data on mesh $1/m$ with p
 The weights $p_i q_j$ sum to one. In particular no error is multiplied by the number of assignments. Both original moments $e^{\D_m},e^{\D_n}$ are at least one. The logarithm is 1-Lipschitz there, giving the same one-sided comparison in logs.
 
 \subsection{Recovering every target separation}
-The comparison must reach every sufficiently large thickness $k$, since a comparison on a subsequence would leave open oscillations between its terms. Set $\rho=1/(2L)$ for the chosen integer $L\ge10$. Given $k\ge4L$, choose
+A comparison along a sparse subsequence could miss oscillations. We therefore specify the receiving mesh in terms of an arbitrary target separation $k$. For the chosen integer $L\ge10$, set $\rho=1/(2L)$. Given $k\ge4L$, take
 \[
  s=\lfloor k/L\rfloor,\qquad m=k+2s.
 \]
@@ -425,146 +433,173 @@ Then $\rho m<(s+1)/2+s/L\le s$, so the boxes contain the observations. Figure~\r
 \caption{A section through the two boxes on mesh $1/m$. The thick segments are the original plates and the darker bands are the regions observed through noise. The dashed layers separate the two boxes. Coordinates below the diagram count lattice bonds. The distance between the layers in macroscopic units is $k/m$. Shell thickness is exaggerated and the plates are shortened.}\label{fig:mesh}
 \end{figure}
 
-Apply Lemma~\ref{cut} to the source bulk plates. Place the receiving boxes inside a free cylinder of width $(L+4)m$. Their transverse side is $Lm+2s$, leaving at least $m$ sites of clearance on either side. Their normal span is $2s<m$. The interior comparison of Lemma~\ref{cut} costs $O(L)$ with constant independent of $L$. For $G_\pm$ add the full facing layers and cancel outer pins by the Markov property. For $\D$ apply data processing from these layers to the two outer regions. Another use of Lemma~\ref{cut} now gives, with $x_n=n^2 h_b(n)$ for any one of the three statistics,
+We now account for the perimeters in this comparison. On the first lattice the two bulk plates have side $Ln$, so Lemma~\ref{cut} gives error $O(L)$. On the second lattice put the two boxes into a free cylinder of width $(L+4)m$. Their transverse side is $Lm+2s$, leaving at least $m$ sites of clearance on either side, and their normal span is $2s<m$. The interior comparison of Lemma~\ref{cut} therefore also costs $O(L)$ with constant independent of $L$.
+
+For $G_\pm$ add the full facing layers and cancel the outer pins by the Markov property. For $\D$ apply data processing from these layers to the two outer regions. The layers are exactly $k$ bonds apart. Writing $x_n=n^2h_b(n)$ for any one of the three statistics, a final application of Lemma~\ref{cut} gives
 \begin{equation}\label{key}
  L^2 x_n\le \left(\frac{(L+4)m}{k}\right)^2 x_k+C L
  \qquad(n,k\ge N_L).
 \end{equation}
-Indeed, for each fixed $L$ choose the screening accuracy so that the error from the posterior comparison is at most one, then fix $t$ and take both meshes sufficiently fine. This absorbs all constants depending on the collar into $N_L$.
+Indeed, for each fixed $L$ choose the screening accuracy so that the error from the posterior comparison is at most one, then fix $t$ and take both meshes sufficiently fine. For these fixed parameters the observation laws converge in total variation, so a single threshold works for every pair of mesh indices above it. Since $m\ge k$, increasing $N_L$ suffices for both meshes. Only the area and perimeter estimates contribute to $C$, independently of $L$.
 
 Since $(L+4)m/k\le L+8$ and $0\le x_k\le B$ for an absolute $B$, we have
 \[
  x_n-x_k\le(24B+C)/L .
 \]
-Interchanging $n,k$ proves that the sequence is Cauchy. There is no quantitative bound on $N_L$ here. Denote the limits for $+,-$ by $a_+,a_-$ and put $a_p=4\lim_n n^2 h_p(n)$ since the period in \eqref{layer} is $2n$. Decrease of $u$ brackets odd periods by adjacent even periods. Equation~\eqref{orders}, the periodic lower bound, discrete differentiation and the ratio estimate in Section~\ref{folding} complete the proof of Theorem~\ref{main}.
+The same construction works with $n$ and $k$ interchanged. Taking $L$ arbitrarily large proves the Cauchy criterion, although the proof supplies no rate for $N_L$. Denote the limits for $+,-$ by $a_+,a_-$, and put $a_p=4\lim_n n^2 h_p(n)$ because the period in \eqref{layer} is $2n$. Monotonicity of $u$ brackets odd periods by adjacent even periods. Equation~\eqref{orders}, the periodic lower bound and the secant argument now give the four positive limits. Section~\ref{folding} proves the non-strict comparison of amplitudes, leaving only the strict improvement in Appendix~\ref{strictfour}.
 
 \paragraph{Comparison of bulk models.}
 The source and receiver can be different models satisfying the same structural, order, area and screening hypotheses. If their fixed-precision data have the same limits in common isotropic length units, the proof gives \eqref{key} in both directions and hence equal amplitudes. Verifying this matching for other bulk models is a separate question.
 
-\section{An alternative verification of the observation properties}\label{alternative}
-We give a second proof of the two observation properties of Section~\ref{noise}. We take the separated-assignment bound of Section~\ref{inputs} from the alternative argument in \cite[Appendix A]{K}. The remaining critical inputs are from Chang, Liu, Ma and Xu \cite{I,II,Source}. This route invokes no theorem of Huang. We adapt his replica and colouring argument \cite[Lemma 15.3]{H} and the use of extreme assignments in \cite[Lemmas 15.2 and 15.7]{H}. The point of the last step is to control all assignment pairs simultaneously, even when individual probabilities are exponentially small.
+\section{A second proof of convergence and screening}\label{alternative}
+The comparison in Section~\ref{noise} uses two properties of the noisy spin field. At fixed precision the observations must have nearly the same law on fine meshes. At high precision the observations in a shell must also explain nearly all the dependence between the spins on its two sides, even for assignments of very small probability. We prove these statements in turn.
 
-\subsection{The bulk input}
-Write $G(x)=\E\sigma_0\sigma_x$, $g(r)=G(re_1)$ for positive integers $r$. We use the following results at the bulk critical coupling.
-\begin{enumerate}
-\item With $b_n=z(1/n)$ from \cite[(2.2), Theorem 2.1(1),(3)]{II}, the variables
-$n^{-3}b_n\sum_z \sigma_z f(z/n)$ converge jointly in law and mixed moments for smooth compactly supported tests. The limiting two-point function has a continuous, strictly positive density off the diagonal.
-\item The pair at distances comparable to $r$ is comparable to $g(r)$, $g$ is nonincreasing and for some $1<p<3/2$,
-\begin{equation}\label{pairpower}
- g(r)\le C(R/r)^p g(R)\qquad(1\le r\le R).
-\end{equation}
-See \cite[(3.1), Theorem 2.11]{I}, \cite[(3.4)]{II} and \cite{Source}, \src{UniqueCFT/Lattice/BubblePower}{axial\_lower\_power}. This inequality is a uniform bound between scales. It does not specify a critical exponent.
-\end{enumerate}
-Test the first statement with two nonnegative nonzero functions on separated balls. The lattice covariance of the two smeared variables is comparable to $b_n^2g(n)$ by the second statement and Riemann summation. Its limit is finite and strictly positive, so $b_n^2g(n)\asymp1$. The pair kernels $C_n(x,y)=\E\phi_n(x)\phi_n(y)$ therefore satisfy, on any bounded cube $B$,
+The inputs in this section come from Chang, Liu, Ma and Xu \cite{I,II,Source} and the alternative proof of the separated-assignment bound in \cite[Appendix A]{K}. We follow Huang's replica and colouring argument \cite[Lemma~15.3]{H} and his use of extreme assignments \cite[Lemmas~15.2 and 15.7]{H}. This route uses his ideas without requiring a theorem from \cite{H}.
+
+\subsection{The bulk field and its pair kernel}
+Write $G(x)=\E\sigma_0\sigma_x$ and $g(r)=G(re_1)$ for integers $r\ge1$. With the normalization $b_n=z(1/n)$ of \cite[(2.2), Theorem~2.1(1),(3)]{II}, the grid sums
 \[
- 0\le C_n(x,y)\le C_B |x-y|^{-p}.
+ L_n(f)=b_n n^{-3}\sum_{z\in\Z^3}f(z/n)\sigma_z
 \]
-Within a bounded number of lattice steps use $b_n^2\le C n^p$. Integrating this bound in either variable and using $2|uv|\le u^2+v^2$ gives $\E|\langle\phi_n,f\rangle|^2\le C'_B\|f\|_2^2$. For smooth tests supported in the interior, replacement by cell values costs $o(1)$ in this mean-square estimate. Approximation by such tests therefore extends joint convergence in law and of second moments to every finite list of $L^2(B)$ tests. The limiting smeared variables are defined by the same mean-square approximation.
+converge jointly in law and mixed moments for smooth compactly supported tests. The limiting pair density is continuous and strictly positive away from coincidence. We shall also use the comparability of $G(x)$ with $g(r)$ at distances comparable to $r$, the monotonicity of $g$ and the estimate
+\begin{equation}\label{pairpower}
+ g(r)\le C(R/r)^p g(R)\qquad(1\le r\le R)
+\end{equation}
+for some $1<p<3/2$. These follow from \cite[(3.1), Theorem~2.11]{I}, \cite[(3.4)]{II} and \cite{Source}, \src{UniqueCFT/Lattice/BubblePower}{axial\_lower\_power}. The exponent $p$ bounds ratios between scales. We need no asymptotic formula for $g$.
 
-In fact $C_n$ converges strongly in $L^2(B^2)$. The spin pair decreases when any one absolute coordinate displacement increases. For the comparison between two consecutive displacements, reflect across the plane bisecting the old and new endpoints. Take the coordinate displacement nonnegative by symmetry. The origin and the nearer endpoint then lie on the same side. For the reflection $\theta$, positivity of
-$\E[(\sigma_0-\sigma_{\theta0})(\sigma_x-\sigma_{\theta x})]$
-follows in a symmetric free box by conditioning on which reflected pairs disagree. On the disagreement set the signs are a zero-field ferromagnet, independent of the agreement signs. Expanding gives twice the difference of the two correlations by reflection symmetry. Exhaust the lattice. For almost every pair $x,y$ all three coordinate differences are nonzero. Squeeze $C_n(x,y)$ between averages over two pairs of small boxes whose absolute coordinate displacements are strictly smaller and strictly larger, respectively, in every coordinate. These comparisons persist after rounding for sufficiently fine meshes. The averages converge by the preceding paragraph. Shrinking the boxes to $x,y$ gives the limiting pair value by continuity. Now apply dominated convergence using $2p<3$.
+Consider two nonzero, nonnegative smooth functions supported in separated balls. Their lattice covariance is comparable to $b_n^2g(n)$ by Riemann summation, and its limit is positive and finite. It follows that $b_n^2g(n)\asymp1$. The piecewise constant field $\phi_n$ of Section~\ref{noise} therefore has covariance kernel $C_n$ satisfying, on any bounded cube $B$,
+\[
+ 0\le C_n(x,y)=\E[\phi_n(x)\phi_n(y)]\le C_B |x-y|^{-p}.
+\]
+For cells within a bounded number of lattice steps this uses $b_n^2\le C n^p$, including when both points lie in the same cell.
 
-\subsection{From smeared fields to noisy observations}
-We use joint convergence in law of smeared fields and strong convergence of their pair kernels. No convergence of higher correlation kernels is needed.
+Integrating the bound in either variable and using $2|uv|\le u^2+v^2$ yields $\E|\langle\phi_n,f\rangle|^2\le C'_B\|f\|_2^2$. For smooth tests supported in the interior, replacing $f$ by its sampled value on each cell thus costs $o(1)$ in mean square. This identifies the limit of $\langle\phi_n,f\rangle$ with that of $L_n(f)$. Approximation in $L^2(B)$ extends convergence in law and of second moments to every finite family of square-integrable tests, defining the corresponding limiting variables by mean-square completion.
 
-On $B$ take independent copies of the spin field on meshes $1/n,1/m$, also independent when $n=m$, and set $Z_{nm}=\langle\phi_n,\phi'_m\rangle_{L^2(B)}$. For a finite-rank orthogonal projection $P$ with $Q=1-P$,
+We need the stronger assertion that $C_n$ converges in $L^2(B^2)$. The link between convergence of averages and pointwise convergence is the classical coordinate monotonicity of the Ising pair function \cite[Theorem~3.1]{Heg}, \cite[\S5.1]{ADC}. For completeness, to increase one nonnegative coordinate of $x$ by one, reflect in the plane halfway between $x$ and its new position. The origin and $x$ lie on the same side. For this reflection $\theta$,
+\[
+ \E[(\sigma_0-\sigma_{\theta0})(\sigma_x-\sigma_{\theta x})]
+   =2[G(x)-G(\theta x)]\ge0 .
+\]
+Indeed, in a symmetric free box, conditioning on the reflected pairs that disagree leaves a zero-field ferromagnet on the disagreement sites. Bonds crossing the reflection plane between partners contribute constants under this conditioning. Griffiths' inequality gives the sign, which survives exhaustion.
+
+For almost every $x,y$ all three coordinate displacements are nonzero. We can bound $C_n(x,y)$ above by an average over two small boxes with strictly smaller absolute displacements in every coordinate, and below by an average with strictly larger displacements. The strict inequalities persist after rounding for sufficiently fine meshes. Each average converges by the preceding $L^2$ test argument. As the boxes approach $x,y$ and shrink, continuity makes both bounds tend to the same value. This proves pointwise convergence almost everywhere, and $2p<3$ gives the asserted norm convergence by domination.
+
+\subsection{Convergence of the noisy observations}
+The Gaussian observation law has a useful second-moment identity. Let $p_n$ be its density on $B$ with respect to white noise $\gamma$, realized in a common countable orthonormal basis of $L^2(B)$. Given the spins, the observation is a Gaussian shift by $\sqrt t\,\phi_n$. These shifts span a finite-dimensional space at each mesh. Integrating the product of two shift densities, then averaging the spins, gives
+\[
+ \langle p_n,p_m\rangle_{L^2(\gamma)}
+   =\E e^{tZ_{nm}},\qquad
+ Z_{nm}=\langle\phi_n,\phi'_m\rangle_{L^2(B)},
+\]
+where the spin fields are independent copies, including when $n=m$. To prove that the densities are Cauchy, it suffices to show that the right side tends to a common limit as $n,m\to\infty$ independently.
+
+\paragraph{Finite-dimensional approximation.}
+Let $P$ project onto the first vectors of a fixed complete orthonormal basis and write $Q=1-P$. Expanding the second moment in this basis and using independence gives
 \[
  \E\big|Z_{nm}-\langle P\phi_n,P\phi'_m\rangle\big|^2
- =\langle QC_nQ,QC_mQ\rangle_{\rm HS}.
+   = \langle QC_nQ,QC_mQ\rangle_{\rm HS}.
 \]
-This follows by expanding the second moment in an orthonormal basis, viewing the pair kernels as integral operators. The right side tends to zero uniformly in $m,n$ as $P$ increases to the identity along the first vectors of a fixed complete basis. Indeed the family of pair kernels is relatively compact in Hilbert--Schmidt norm. For each fixed projection the joint laws of the two finite vectors converge to independent copies. In particular every bounded continuous test of the projected overlap has a common limiting expectation as the indices tend to infinity independently.
+Here the kernels act as integral operators. Their relative compactness in Hilbert--Schmidt norm makes the right side tend to zero uniformly in $m,n$ as the rank increases. At fixed rank the two finite vectors converge jointly to independent copies, so every bounded continuous test of their inner product has a common limiting expectation.
 
-For every fixed $t>0$ we claim
+\paragraph{Controlling the exponential.}
+A bounded test by itself does not control the tails of the exponential. For every fixed $t>0$ we claim
 \begin{equation}\label{integrable}
- \sup_{n,m\ \mathrm{large}}\E\exp(2t Z_{nm})<\infty .
+ M:=\sup_{n,m\ \mathrm{large}}\E e^{2t Z_{nm}}<\infty .
 \end{equation}
-For a small cube $D$ of side $a$ let $Z_D$ denote its contribution. By spin reversal the odd moments vanish. Wick domination of the zero-field Ising moments and Cauchy--Schwarz give
+First restrict the overlap to a small cube $D$ of side $a$ and call the result $Z_D$. Its odd moments vanish by reversal of one copy. The zero-field pairing bound for Ising moments \cite[\S3.1]{I} and Cauchy--Schwarz give
 \[
  \E Z_D^{2j}\le ((2j-1)!!)^2
  \big(\|C_n\|_{L^2(D^2)}\|C_m\|_{L^2(D^2)}\big)^j .
 \]
-Indeed each pairing uses disjoint variables and its kernel has norm $\|C_n\|_{L^2(D^2)}^j$ on $D^{2j}$. For the pairing bound see \cite[\S3.1]{I}. One may switch currents \cite{ADC} with the given marks and an independent sourceless current. The component of the first mark contains another mark. A union bound over the partner and switching that pair gives the recursion by pairs. Repeated sites can first be paired at the same vertex. The kernel norms are at most $C_B a^{3-p}$. Since $((2j-1)!!)^2\le(2j)!$, the exponential moment at any prescribed strength is bounded by two for sufficiently small $a$, by summing the even series for the hyperbolic cosine.
+To see the pairing bound, take a current with the prescribed marks and an independent sourceless current \cite{ADC}. The component of the first mark contains another mark. A union bound over the partner followed by switching those two marks gives the recursion by pairs. Repeated sites can first be paired at the same vertex. For each pairing the variables of the different pairs are disjoint, so its kernel on $D^{2j}$ has norm $\|C_n\|_{L^2(D^2)}^j$ for the first copy and likewise for the second. Since each pair-kernel norm is at most $C_Ba^{3-p}$ and $((2j-1)!!)^2\le(2j)!$, the even series bounds $\E e^{sZ_D}$ by two for any prescribed strength $s$ once $a$ is small enough.
 
-Subdivide $B$ into such cubes and colour by the parity of the three cube indices. This gives $q=8$ colours with cubes of each colour separated by at least their side length. For large $m,n$ the corresponding cell supports are separated by at least half that distance. For each colour reveal one cube at a time. In each replica its spin support has diameter comparable to the gap to the other supports or smaller. Separated assignments therefore bound the joint law by a constant per cube times the product of its marginals in that replica. The number of cubes is fixed before $n,m$ tend to infinity. Choose $a$ for strength $2tq$ and apply H\"older across the $q$ colours. This proves \eqref{integrable}.
+Partition $B$ into such cubes, choosing $a$ for strength $s=2tq$ with $q=8$. Colour them by the parity of their three indices. Cubes of one colour are at least a side length apart, so for sufficiently fine meshes their cell supports have gaps of at least $a/2$ in either replica. Revealing one cube at a time, the separated-assignment bound compares their joint spin law to the product of their marginal laws, at a constant factor per cube in each replica. The number of cubes is fixed before $n,m$ tend to infinity. The local exponential bounds therefore control each colour class, and H\"older's inequality over the eight classes proves \eqref{integrable}.
 
-Let $p_n$ be the density of the observations on $B$ relative to white noise $\gamma$. Use a common countable orthonormal basis of $L^2(B)$ to realize white noise. Conditional on the spins, the law is the Gaussian shift by $\sqrt t\,\phi_n$. Averaging its density over the spins gives $p_n$. The shifts at each mesh span a finite-dimensional space. Gaussian integration gives
-\[
- \langle p_n,p_m\rangle_{L^2(\gamma)}=\E e^{tZ_{nm}}.
-\]
-For completeness we justify the common limit of these inner products without interchanging an exponential and a weak limit. Put $X=t Z_{nm}$ and $X_P=t\langle P\phi_n,P\phi'_m\rangle$. Write $M$ for the bound in \eqref{integrable}. For any $A>0$ the function $b_A(x)=\min(e^x,A)$ is bounded and $A$-Lipschitz. Hence
+\paragraph{Passing to the limit.}
+For $A>0$ the function $b_A(x)=\min(e^x,A)$ is bounded and $A$-Lipschitz. With $X=tZ_{nm}$ and $X_P=t\langle P\phi_n,P\phi'_m\rangle$, we have
 \[
  \left|\E e^X-\E b_A(X_P)\right|
  \le M/A+A\big(\E|X-X_P|^2\big)^{1/2}.
 \]
-First take $A$ large, then the projection rank large. For fixed $A,P$ the second expectation has a common limit by convergence in law of the two independent finite vectors. This proves that the overlaps are Cauchy as $m,n$ tend independently to infinity, including along the diagonal. Expanding $\|p_n-p_m\|_2^2$ gives the $L^2(\gamma)$ Cauchy property and hence convergence in total variation. Restricting observations to a finite union of boxes inside $B$ can only decrease total variation.
+Choose $A$ large and then the rank large. The remaining bounded test has a common limit for every pair of indices tending to infinity. The same is therefore true for $\E e^{tZ_{nm}}$, including along the diagonal. Expanding $\|p_n-p_m\|_2^2$ now proves convergence in $L^2(\gamma)$ and hence in total variation. Restricting observations to a finite union of boxes within $B$ can only decrease total variation.
 
-\subsection{The screening estimate used from the formal sources}
-We spell out the specialization of \cite{Source}, \src{StressTensor/Local/Screen/Main}{exists\_screened}, with \src{StressTensor/Local/Screen/Basic}{Screened} and \texttt{RelativeBound}. For a finite set of observed sites, write $Y_i=s_i\sigma_i+W_i$ with independent standard normal $W_i$. Put $V(\ell)=\ell^3g(\ell)$ for integers $\ell\ge1$. Let $P$ be any patch inside a cube of radius $d$ and $T$ any finite spin set outside the concentric open cube of radius $5d$. Suppose that
+\subsection{Local screening from the formal sources}
+We turn to the second observation property. The estimate available from \cite{Source} concerns a small patch surrounded by a fully observed annulus. We state precisely the version needed here before assembling such patches into a separator around a plate.
+
+At finitely many sites observe $Y_i=s_i\sigma_i+W_i$ with independent standard normal $W_i$. Put $V(\ell)=\ell^3 g(\ell)$ for integers $\ell\ge1$. Let $P$ be a patch in a cube of radius $d$, and $T$ any finite spin set outside the concentric open cube of radius $5d$. Suppose that
 \[
- V(\ell)s_i^2\le 8\quad\text{at all observed sites},
- \qquad V(\ell)s_i^2\ge1\quad\text{throughout the annulus }[2d,4d].
+ V(\ell)s_i^2\le8\quad\text{at every observed site},\qquad
+ V(\ell)s_i^2\ge1\quad\text{throughout the annulus }[2d,4d].
 \]
-The annulus is observed in full. For every fixed positive integer $N$, for all sufficiently large $d,\ell$ the source gives a nonnegative function $e(Y)$ with $\|e\|_2\le C_N(\ell/(5d))^N$ under the true data law, such that
+The annulus is observed in full. Fix a positive integer $N$. For all sufficiently large $d,\ell$ there is a nonnegative function $e(Y)$ with $\|e\|_2\le C_N(\ell/(5d))^N$ under the actual observation law such that
 \begin{equation}\label{local}
  |\Cov(F,G\mid Y)|\le e(Y)\E(F\mid Y)\E(|G|\mid Y)
 \end{equation}
-for every nonnegative spin test $F$ on $P$ and every spin test $G$ on $T$. In the source take $r=d,R=5d,k=5,c=1,A=8$ with the chosen $N$. The lower bound there is required only at sites with all three coordinates even. Its quantifiers allow the same $e(Y)$ for all the tests on these two sets. Dividing the unnormalized inequality by the square of the positive likelihood integral gives \eqref{local}. For signal and variance conventions see \src{StressTensor/Affine/Signal}{rawSignal} and \src{UniqueCFT/Lattice/Overlap/Scale}{varianceScale}.
+for every nonnegative test $F$ on $P$ and every spin test $G$ on $T$. Crucially, a single $e$ works for all tests on the chosen supports.
 
-For data in a box shell, divide the reading on each nonempty cell intersection of positive volume by the square root of that volume. A full cell has $s^2=t b_n^2/n^3$ and partial cells have no larger squared coefficient. Other Gaussian coordinates are independent pure noise. Since $V(n)s^2\asymp t$, for large fixed $t$ there is a least integer $\ell\le n$ with $V(\ell)s^2\ge1$. We have $\ell\to\infty$ at fixed $t$ by $s^2=O(t n^{p-3})$. Monotonicity of $g$ gives $V(\ell)s^2\le8$ at the first crossing for $\ell\ge2$ and
+This is \src{StressTensor/Local/Screen/Main}{exists\_screened} with $r=d,R=5d,k=5,c=1,A=8$ and the chosen $N$. The definitions \src{StressTensor/Local/Screen/Basic}{Screened} and \texttt{RelativeBound} give \eqref{local} after division by the square of the positive likelihood integral. The source requires the lower signal bound only at sites with all three coordinates even. Its signal and variance conventions are \src{StressTensor/Affine/Signal}{rawSignal} and \src{UniqueCFT/Lattice/Overlap/Scale}{varianceScale}.
+
+To apply this estimate to the shell readings, divide the reading on each cell intersection of positive volume by the square root of that volume. The remaining Gaussian coordinates are independent pure noise. A full cell has $s^2=t b_n^2/n^3$ and partial cells have no larger squared coefficient. Since $V(n)s^2\asymp t$, for large fixed $t$ we may take the first integer $\ell\le n$ with $V(\ell)s^2\ge1$. At fixed $t$ we have $\ell\to\infty$ because $s^2=O(t n^{p-3})$. At the first crossing, monotonicity of $g$ gives
 \[
- (\ell/n)^3\le V(\ell)/V(n)\le C/t .
+ V(\ell)s^2\le\big(\ell/(\ell-1)\big)^3\le8,\qquad
+ (\ell/n)^3\le V(\ell)/V(n)\le C/t
 \]
-The lower signal bound applies to full cells. We therefore require the entire cell of each site in the annulus to lie inside the observed shell.
+for $\ell\ge2$. The upper signal bound now holds everywhere. To ensure the lower bound we place the entire cell of each site in the annulus inside the observed shell.
 
-\subsection{From cubes to an enclosing shell}
-Fix the geometry in Section~\ref{noise} and let $F_i,L_j$ denote assignment indicators at the two ends divided by their respective prior probabilities. We prove a uniform version of \eqref{shield}. For every positive integer $q$,
+\subsection{From local screening to a shell around the plate}
+Fix the plate, its shell and a positive clearance between the shell and a bounded remote region. Let $F_i,L_j$ denote assignment indicators at the two ends divided by their respective prior probabilities. For each positive integer $q$ we prove
 \begin{equation}\label{rapid}
  \left\|\max_{i,j}|\Cov(F_i,L_j\mid Y_{\rm shell})|\right\|_2
        \le C_q t^{-q}
  \qquad(t\ge t_q,\ n\ge n_q(t)).
 \end{equation}
-The maximum is taken \emph{inside} the norm. The constants may depend on the geometry. This is a bound in the observation precision $t$. It gives no rate in the mesh denominator $n$.
+The maximum is inside the norm. The constants and thresholds may depend on the fixed geometry but are uniform over finite supports in the two regions, even if they vary with the mesh. The power bound concerns observation precision $t$ and gives no rate in $n$.
 
-Inside the observed shell take a closed lattice separator, for instance the vertex boundary of the plate thickened to the middle of the shell. Partition it into disjoint patches each contained in a cube of radius $d=\lfloor\alpha n\rfloor$ with centre on the separator. Choose $\alpha>0$ sufficiently small, fixed by the geometry. For example, the shells in Section~\ref{noise} admit a separator at distance $3\rho/8$ up to rounding and $\alpha=\rho/80$. Then $5\alpha=\rho/16<\rho/8$. The concentric cubes of radius $5d$, including the full cells of their sites, lie strictly inside the observed shell for large $n$ and meet neither test set. Only a bounded number of patches is needed. For each patch $a$ take the same full observation region and use \eqref{local} with $N=3q$ and the first end as the remote set. Since $5d\ge c_\alpha n$, the preceding scale choice gives
+\paragraph{A separator of finitely many patches.}
+Inside the observed shell choose the vertex boundary of the plate thickened to the middle of the shell. Partition this separator into disjoint patches, each contained in a cube of radius $d=\lfloor\alpha n\rfloor$ centred on the separator. For the shells of Section~\ref{noise} the separator is at distance $3\rho/8$ up to rounding. Taking $\alpha=\rho/80$ gives $5\alpha=\rho/16<\rho/8$. Thus the cubes of radius $5d$, including the full cells of their sites, lie inside the shell and meet neither end for large $n$. The number of patches is bounded in terms of the geometry alone.
+
+For each patch $a$ apply \eqref{local} to the same full observation region, with the first end as the remote set and $N=3q$. The scale choice above and $5d\ge c_\alpha n$ give
 \[
-  \|e_a\|_2\le C_q(\ell/(5d))^{3q}\le C_{\alpha,q}t^{-q}.
+ \|e_a\|_2\le C_q(\ell/(5d))^{3q}\le C_{\alpha,q}t^{-q}.
 \]
+The issue is how to use these estimates while revealing the separator. The local theorem is applied to the original posterior, before any patch is pinned. We handle the earlier reveals by averaging.
 
-Fix the readings $y$ and write $\E_y$ for posterior expectation. The likelihood only adds real site fields. All conditional means of $F_i,L_j$, given any pins on the separator, lie in $[B_0^{-1},B_0]$ for a constant depending only on the geometry. Indeed, condition first on the actual spins in the whole observation region. The readings then convey no further information. Apply separated assignments to either end and the observation region, then average. The positive posterior marginals obey the FKG lattice condition, by marginalization in finite volume and passage to the limit. The finite marginalization follows from the four functions theorem \cite{AD}.
+Fix the readings $y$ and write $\E_y$ for posterior expectation. Given any pins on the separator, the conditional means of $F_i,L_j$ lie in $[B_0^{-1},B_0]$ for a constant depending only on the geometry. Indeed, condition first on the spins of the entire observation region. The readings then give no further information. Apply the separated-assignment bound with the shell sites as the bounded-diameter side and either end as the other side, then average. The likelihood merely adds real site fields, so the positive posterior marginals satisfy the FKG lattice condition by finite-volume marginalization and passage to the limit. The finite marginalization follows from the four functions theorem \cite{AD}.
 
-\paragraph{Earlier reveals.}
-Reveal the patches in order. Take $U=F_+$ or $U=-F_-$ so that $U$ is increasing. Let $X$ denote earlier pins and $V$ the current patch. For $u=\pm$ put $m_u(x)=\E_y[U\mid X=x,V=u]$, using constant patch assignments. Then
+\paragraph{Averaging over earlier reveals.}
+Let $X$ record the earlier patches and $V$ the current patch. Take $U=F_+$ or $U=-F_-$ so that $U$ is increasing. For the two constant assignments $u=\pm$ put $m_u(x)=\E_y[U\mid X=x,V=u]$. Then
 \[
  \E_y[m_+(X)-m_-(X)]\le
  \E_y[U\mid V=+]-\E_y[U\mid V=-]\le 2 B_0 e_a(y).
 \]
-For the first inequality both $m_u$ are increasing. The weight $\Prob_y(V=+\mid X)$ is increasing and the weight for $V=-$ is decreasing. Association for $X$ gives the two comparisons after division by the respective positive patch probabilities. For the second inequality apply \eqref{local} to each patch indicator and $U$, then cancel the patch probability. The screening theorem is used \emph{before} any earlier exact pins are imposed.
+For the first inequality both $m_u$ are increasing, whereas $\Prob_y(V=+\mid X)$ increases and $\Prob_y(V=-\mid X)$ decreases. Association for $X$ therefore compares each average to the corresponding conditional mean after division by the patch probability. For the second inequality apply \eqref{local} to each patch indicator and $U$. The patch probability cancels, even when it is very small.
 
-Averaging is essential. For example, take a central spin and three leaves, with $e^{2K}=3$ on each bond. Give the first two leaves field $\tfrac12\log9$ and the remaining spins zero field. The range of the central plus probability as the third leaf changes sign is $147/494$ by summing the other two leaves. Pinning those leaves to opposite signs increases the range to $1/2$. Its average over the two earlier pins is $201/812$.
+A four-spin example explains the need for the average. Join a central spin to three leaves with $e^{2K}=3$ on each bond. Give the first two leaves field $\tfrac12\log9$ and the other spins zero field. As the third leaf changes sign, the range of the central plus probability is $147/494$ after summing out the first two leaves. Pinning those leaves to opposite signs increases the range to $1/2$, although the average over the earlier pins is only $201/812$.
 
-\paragraph{Arbitrary assignments.}
+\paragraph{From the extreme assignments to all assignments.}
 Fix $X=x$. Write $f(u),g(u),h(u)$ for the conditional means of $F_i,F_+,F_-$ at patch configuration $u$. If $u\le v$, the FKG lattice condition for the joint law of patch and first end gives
 \[
   \frac{h(v)}{h(u)}\le \frac{f(v)}{f(u)}\le\frac{g(v)}{g(u)}.
 \]
-Indeed the likelihood ratio of the two patch configurations is increasing in the end assignment. The normalizing factors in Bayes' formula are common to the three ratios. For arbitrary $u,v$ split $f(v)-f(u)$ at the bottom patch $-$. Compare the upward step to $g$ and the downward step to $h$. This gives
+Indeed the likelihood ratio for the two patch configurations is increasing in the end assignment, and the factors in Bayes' formula that normalize this ratio are common to all three assignments. For arbitrary $u,v$, split $f(v)-f(u)$ at the bottom patch $-$. Comparing the upward step to $g$ and the downward step to $h$, and using the uniform bounds on the conditional means, gives
 \[
  f(v)-f(u)\le B_0^2\{g(v)-g(-)+h(-)-h(u)\}
  \le B_0^2\{g(+)-g(-)+h(-)-h(+)\}.
 \]
-Interchanging $u,v$ bounds the absolute difference. Its bound also controls the change from the previous conditional mean, a convex combination over the patch.
+Interchanging $u,v$ bounds the absolute difference. Since the previous conditional mean is a convex combination over the patch, this also controls its change on revealing $V$.
 
-Let $\Delta_a F_i$ and $\Delta_a L_j$ be the increments of the two conditional means. Averaging the last bound over $X$ gives $\E_y|\Delta_a F_i|\le4B_0^3e_a(y)$. Also $|\Delta_a L_j|\le2B_0$. Given the whole separator the ends are independent, since the likelihood factors over interior, separator and exterior. Orthogonality of increments at different steps gives
+Let $\Delta_a F_i$ and $\Delta_a L_j$ be the increments of the two conditional means. Averaging over $X$ now gives $\E_y|\Delta_a F_i|\le4B_0^3e_a(y)$, while $|\Delta_a L_j|\le2B_0$. Given the whole separator the ends are independent because the likelihood factors over interior, separator and exterior. Orthogonality of martingale increments at different steps therefore gives
 \[
  \max_{i,j}|\Cov_y(F_i,L_j)|
  =\max_{i,j}\left|\sum_a\E_y[(\Delta_a F_i)(\Delta_a L_j)]\right|
  \le 8B_0^4\sum_a e_a(y).
 \]
-The triangle inequality in $L^2$ proves \eqref{rapid}. Finally expand each finite spin test in its normalized assignment indicators. The sum of the absolute coefficients is its prior first norm. Thus \eqref{rapid} implies \eqref{shield} for the full class of tests.
+All dependence on the two assignments has disappeared from the right side. The triangle inequality in $L^2$ proves \eqref{rapid}. Every finite spin test is a linear combination of normalized assignment indicators whose coefficients have absolute sum equal to the prior $L^1$ norm of the test. Expanding both tests thus proves \eqref{shield}.
 
-\section{Universality under changes at the two surfaces}\label{wall}
-Here is a class of genuinely different microscopic walls within the same bulk system. Each terminal layer is now summed over. Its internal bonds have coupling $J\ge0$ and its field is $s h$, $s\in\{+1,-1\}$. The bonds leaving the layer have coupling $K$. Parameters can be chosen independently at the two ends. Define
+\section{Changing the surfaces while keeping the bulk fixed}\label{wall}
+A surface field of finite strength is often described by shifting the effective position of the wall \cite[(30)--(32)]{HasShift}. Vasilyev, Macio\l ek and Dietrich \cite[p.~8]{VMD} apply this picture to forces. We give a sufficient condition under which two hard-wall separations, four lattice steps apart, bound the residual for a film in finite fields. Convexity then transfers the leading force amplitude without an expansion in an extrapolation length. Related comparisons for imperfect surfaces concern the magnetization \cite{Diehl}. Biased walls carrying both signs, studied numerically in \cite{Random}, lie outside the result.
+
+Keep the bulk coupling fixed at $K_c$ and sum over each terminal layer. The bonds within this layer have coupling $J\ge0$, the field is $s h$ with $s\in\{+1,-1\}$, and the bonds leaving the layer retain coupling $K$. Allow the two ends to have different parameters and set
 \[
  D_J=4|J-K|,\qquad b_K(x)=\operatorname{arctanh}(\tanh K\tanh x).
 \]
@@ -596,11 +631,11 @@ The transition preserves increasing functions by conditioning the ferromagnetic 
  \le H_W^b(d).
 \]
 
-Finally under the path tilted by the two endpoint weights, each of
-$(P\ell_A/\ell_A)(X_0)$ and $(P\ell_B/\ell_B)(X_d)$ has mean $R_{d+1}/R_d$. Their product has mean $R_{d+2}/R_d$. This path law is a ferromagnet since the physical terminal couplings are nonnegative and $d\ge1$. FKG gives convexity of the signed log in both cases. Apply the secant bounds at finite width, let $W\to\infty$ at fixed secant endpoints, then take large $d$. The fixed shift by four disappears at the amplitude scale. Hard faces can also be obtained by taking $h\to\infty$ at fixed size.
+The bounds on the residuals transfer to bounds on their increments once we establish convexity. Under the path measure tilted by both endpoint weights, each of
+$(P\ell_A/\ell_A)(X_0)$ and $(P\ell_B/\ell_B)(X_d)$ has mean $R_{d+1}/R_d$, while their product has mean $R_{d+2}/R_d$. The tilted path is a ferromagnet because the physical terminal couplings are nonnegative and $d\ge1$. The two functions have the same monotonicity for like walls and opposite monotonicities for unlike walls, so FKG gives convexity of the signed logarithm in both cases. We can now apply the secant bounds at finite width, let $W\to\infty$ at fixed secant endpoints and finally take $d$ large. The shift by four disappears at the amplitude scale. Sending $h$ to infinity at fixed size includes hard faces.
 \end{proof}
 \subsection{Nonuniform walls and simultaneous limits}
-The sandwich also quantifies the ambiguity in the surface normalization. Per area the difference of the signed residuals is at most $h_b(d)-h_b(d+4)=O(d^{-3})$ after taking a width limit or limsup. This statement concerns residuals with the individual surface terms removed. It does not bound the error of the limiting amplitude by $O(1/d)$.
+The comparison also measures the sensitivity of the residual to the microscopic surface. Once the individual surface terms are removed, the difference per area between the signed residuals is at most $h_b(d)-h_b(d+4)=O(d^{-3})$ in the width limit or limsup. This estimate concerns the residuals themselves and gives no $O(1/d)$ rate for the convergence of the force amplitude.
 
 \begin{prop}[Uniformity in the surface pattern]\label{pattern}
 Keep one sign on each face. Allow arbitrary ferromagnetic terminal couplings $J_{ij}$ and magnitudes $h_i$. On each face set
@@ -615,11 +650,11 @@ It suffices at every site that
 For $W/d\to\infty$ the scaled forces with subtraction $W^{-2}\log\lambda$ have the hard-wall limits of Theorem~\ref{main} uniformly over these patterns. The same holds for the iterated limit with $p_\infty$, using upper and lower width limits if necessary. Compare $d$ and $d+1$ using exactly the same terminal data.
 \end{prop}
 \begin{proof}
-Replace $JH$ by the sum of the terminal bond energies and $h\sum u_i$ by $\sum h_i u_i$. The two half-log increments to dominate at site $i$ are at most $b_K(5K)$ and $b_K(h_i+S_i)$. The available increment is at least $h_i-D_i$. If $h_i\ge K+D_i$ it suffices directly, and otherwise the displayed hypothesis applies. Hence the same sandwich and signed convexity hold for every pattern. In the secant argument freeze the pattern across the auxiliary separations too. At each fixed relative secant length Lemma~\ref{cut} gives scaled error $O(d/W)$ for the hard residuals. The fixed shift disappears in the scaling limit. This proves the simultaneous statement, and the same secants at fixed $d$ give the iterated statement by taking width limits first.
+Replace $JH$ by the sum of the terminal bond energies and $h\sum u_i$ by $\sum h_i u_i$. The two half-log increments to dominate at site $i$ are at most $b_K(5K)$ and $b_K(h_i+S_i)$. The available increment is at least $h_i-D_i$. If $h_i\ge K+D_i$ it suffices directly, and otherwise the displayed hypothesis applies. Hence the same sandwich and signed convexity hold for every pattern. To apply the secant argument we hold the pattern fixed across the auxiliary separations as well. At each fixed relative secant length Lemma~\ref{cut} gives scaled error $O(d/W)$ for the hard residuals. The fixed shift disappears in the scaling limit. This proves the simultaneous statement, and the same secants at fixed $d$ give the iterated statement by taking width limits first.
 \end{proof}
 This does not cover zero-field free faces or sign changes within a face. The simultaneous argument also works for periodic normal boundaries via the diagonal statistic in Section~\ref{inputs}. 
-\subsection{Which pressure to subtract at finite width?}
-For transversely periodic cylinders one can replace $p_W=W^{-2}\log\lambda$ by $p_\infty$ in the simultaneous limit. First, the area estimates of Section~\ref{inputs} still hold. Open the two transverse seams after dropping the observed rims, then use the same local bands, lifting neighbourhoods of diameter less than half the period when necessary. Next we show
+\subsection{The choice of pressure at finite width}
+For transversely periodic cylinders one can replace $p_W=W^{-2}\log\lambda$ by $p_\infty$ in the simultaneous limit. Following the transfer-trace doubling method used in the massive setting in \cite[\S4.4]{Mass}, we estimate the error at criticality. The area estimates of Section~\ref{inputs} still hold. Open the two transverse seams after dropping the observed rims, then use the same local bands, lifting neighbourhoods of diameter less than half the period when necessary. Next we show
 \[
  0\le p_W^{\rm tor}-p_\infty\le C W^{-3}.
 \]
@@ -636,36 +671,205 @@ For free sides, adding the two transverse seams costs between $2W\log\cosh K$ an
 \]
 Consequently in a free-sided simultaneous film limit with $W/d\to\infty$, using $p_\infty$ gives the same scaled amplitude precisely when $d^3/W\to0$. For instance $W=d^2$ would give a divergent negative offset. This issue is absent in the iterated limit.
 
-\section{Physical interpretation and formal verification}\label{companion}
-Consider equal numbers of films with like and opposite fixed walls, all of the same thickness. Average the forces measured in the two preparations, keeping each wall fixed during the measurement. At criticality this gives
+\section{Physical interpretation and verification}\label{companion}
+\subsection{What the simulations measure}
+To relate the theorem to a force measurement, consider equal numbers of films with like and opposite walls, all of the same thickness. Keeping the walls fixed during each measurement and averaging the results gives
 \[
  \tfrac12\big(\Fac_{+-}+\Fac_{++}\big)(d+\tfrac12)
    =\tfrac12(\mathcal R_d-\mathcal A_d)
    \ge \tfrac{\delta}{2}\mathcal A_d>0 .
 \]
-Thus the average is repulsive even for the thinnest film. It retains the full $d^{-3}$ order as the walls recede and its scaled limit is $a_--a_+\ge a_-/4$. Measuring the free-energy cost of reversing one wall instead gives access to $a_-+a_+$. These two measurements distinguish the asymmetry from the overall strength of the interaction.
+The mean thus remains repulsive even in the thinnest film. At large thickness its scaled limit is $a_--a_+>a_-/4$, whereas reversing one wall measures the sum $a_-+a_+$ through the residual free energy. These two experiments probe different combinations of amplitudes.
 
-The comparison between lattice spacings gives existence of the individual amplitudes. It yields neither their numerical values nor a rate of convergence in $d$. In particular, Theorem~\ref{main} does not justify a specific correction term in a finite-size fit.
+Table~\ref{tab:mc} puts the strict lower bound on the ratio in perspective. A comparison with the published numbers requires care with the conventions for thickness and the factor of two between free energy and force.
 
-For applications with nonuniform walls, Proposition~\ref{pattern} allows the surface pattern to vary as the film grows. The two samples entering any one force difference must have the same surface data. Otherwise the difference can include a change in surface free energy. The choice of pressure to subtract also matters. With free lateral sides even $W=d^2$ leaves an error larger than the force if one subtracts the infinite-volume pressure.
+Write $\Delta_b$ for the coefficient of $d^{-2}$ in the reduced residual free energy per area and $\theta_b(0)$ for the coefficient of $d^{-3}$ in the signed force. In our convention
+\[
+ (\Delta_{++},\Delta_{+-},\Delta_{\per})=(-a_+,a_-,-a_p),\qquad
+ \theta_b(0)=2\Delta_b .
+\]
+Hasenbusch counts $L_0$ interior layers, so $d=L_0+1$ for fixed walls \cite[\S II.A]{Has}. A bounded shift leaves the leading coefficients unchanged.
+
+\begin{table}[ht]
+\centering\small
+\caption{Published Monte Carlo estimates at bulk criticality. Parentheses give the authors' uncertainties. The first two rows estimate the individual forces. The next two measure the cost of reversing a wall.}\label{tab:mc}
+\smallskip
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Model & Quantity & Estimate & Source\\
+\midrule
+Ising & $\theta_{++}(0),\ \theta_{+-}(0)$ & $-0.75(6),\ 5.42(4)$ & \cite[p.~13]{VG2}\\
+Improved Blume--Capel & $\theta_{++}(0),\ \theta_{+-}(0)$ & $-0.820(15),\ 5.613(20)$ & \cite[(50)--(51)]{Has}\\
+Ising & $\Delta_{+-}-\Delta_{++}$ & $3.200(5)$ & \cite[(37)]{Has12}\\
+Improved Blume--Capel & $\Delta_{+-}-\Delta_{++}$ & $3.208(5)$ & \cite[(40)]{Has12}\\
+Ising & $\Delta_{\per}$ & $-0.1531(4)$ & \cite[Table II]{Per}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the Ising model the first row gives $5.42-0.75=4.67$ for the scaled excess repulsion and a magnitude ratio of about $7.23$. The second row gives $4.793$ and $6.85$ for the improved Blume--Capel model. These central values illustrate the scale of the effect and the distance between the rigorous lower bound and the numerical estimates. Differences in the treatment of finite thickness complicate comparisons between fits \cite[\S IV.A]{Has12}. In particular, Hasenbusch's Ising estimate $3.200(5)$ in the third row is an estimate of $a_-+a_+$. It corresponds to $6.400(10)$ for the scaled \emph{sum} of the magnitudes, whereas the leading excess is $2(a_--a_+)$.
+
+A second way to measure the mean force is to split one wall into equal plus and minus halves opposite a homogeneous plus wall. Parisen Toldin and Dietrich \cite[(71)]{PT} identified the film force in this geometry with the average of the two homogeneous forces. In the iterated limit this follows directly by cutting the bonds between the halves. At fixed $d$ the cut changes only $O(Wd)$ bonds, at cost $O(KWd)$ in log partition. Division by $W^2$ and passage to the width limit remove that cost both at $d$ and at $d+1$. The argument also applies to the spin-one model at fixed coupling. The macroscopic step lies outside the uniform-sign hypothesis of Section~\ref{wall}.
+
+For the improved Blume--Capel model at crystal field $0.655$, the step geometry therefore probes $D=(\theta_{+-}(0)+\theta_{++}(0))/2$. Parisen Toldin, Tr\"ondle and Dietrich \cite[(13), Table~1]{Step} report extrapolations $2.398(5),2.406(11),2.41(2)$ for minimum thicknesses $8,12,16$. Combining them with $S=\Delta_{+-}-\Delta_{++}=3.208(5)$ from \cite[(40)]{Has12} gives $(S+D)/(S-D)\simeq 6.92,7.00,7.04$, respectively. These ratios use the published central values. Their variation with the fit range illustrates why they give no error bound for the Ising ratio.
+
+The theorem establishes convergence but supplies neither the numerical amplitudes nor a rate in $d$. In particular, it does not select a correction term for a finite-size fit. When the wall pattern varies across samples, Proposition~\ref{pattern} requires the same pattern in the two films entering a single force difference. Even for a fixed pattern the pressure subtraction matters, as the example $W=d^2$ in Section~\ref{wall} illustrates.
 
 \subsection{Lean companion and scope of verification}
-The supplementary software \cite{Comp} includes a guide in \texttt{Casimir/Lean/README.md} with the hypotheses of each step, build instructions and links to the proof files. Three formal statements correspond to distinct parts of Theorem~\ref{main}.
+The companion \cite{Comp} separates three implications of the hypotheses in Theorem~\ref{main}. The guide in \texttt{Lean/README.md} lists the assumptions and the proof files for each step.
 \begin{itemize}
-\item \texttt{Casimir.Secants.uniform\_ratio} in \texttt{UniformGap.lean} proves the strict factor at every separation from two-sided residual bounds and convexity. It needs no observation hypothesis.
-\item \texttt{Casimir.Limit.film\_amplitudes} in \texttt{Limit.lean} derives the three limiting force magnitudes and the strict limiting difference from residual bounds, curvature, periodic monotonicity and the eventual comparison \eqref{key}. No amplitude limit is assumed.
-\item \texttt{Casimir.Midpoint.amplitude\_ratio} in \texttt{Midpoint.lean} proves the factor $4/3$ from the residual limits, positivity of $a_+$ and the comparison $h_-(2d)\le h_-(d)-h_+(d)$ for all sufficiently large $d$.
+\item \texttt{CubicOrder.film\_orders} gives all four $d^{-3}$ comparisons and the uniform strict factor at every thickness from the residual bounds, curvature, periodic monotonicity and the summed midpoint inequality. It requires no limit of scaled residuals.
+\item \texttt{Limit.film\_amplitudes} derives the limiting forces and the limiting difference using also the comparison between meshes \eqref{key}. The formal argument proves convergence without assuming the amplitudes exist.
+\item \texttt{StrictFilm.limiting\_ratio} proves convergence of the force ratio to a value strictly above $4/3$ from the wall inputs and the uniform slab bound of Appendix~\ref{strictfour}. The companion separately checks the six-edge differentiation, reflected cumulant identity, exponential estimate from moment signs, packing arithmetic and removal of the slab. The non-strict bound needs only the summed midpoint comparison and residual limits.
 \end{itemize}
-Other checks include the transfer trace, conditional second moments, the area limit from the cut estimate, discrete secants and the signs from curvature, the product inequality and mixing. In \texttt{Midpoint.lean}, \texttt{agreement\_reweight} proves the sign of the covariance given the lattice condition and the two monotonicities. The lemma \texttt{force\_comparison} checks the difference calculation given monotonicity of $h_-(d)-h_+(d)-h_-(2d)$ in the decreasing direction. The identification of the folded law and the monotonicities for its conditional events are proved here in the text. For Figure~\ref{fig:mesh}, \texttt{Casimir.Mesh.room} verifies the integer choice of $m$ and the resulting separation $k$.
+Other modules check the trace and second-moment identities, the area estimate given a cut bound, and parts of the observation argument. These include the finite lattice condition under marginalization, estimates for rare assignments, the patch sum and a total variation criterion for Gaussian observations.
 
-For Section~\ref{alternative} the companion proves the finite ferromagnetic lattice condition in real fields and its preservation under grouping and marginalization. It checks the estimates for rare assignments and the patch sum. The total variation criterion uses the Gaussian overlap identity, a uniform exponential moment, a projection error estimate and convergence of bounded tests of the projected overlaps.
+The written proof supplies the Ising measures and their spatial estimates, the geometric cuts, the identification of the folded and conditional laws, and the derivation of \eqref{key} for the lattice. It also supplies the continuum input, the uniform choice of smeared tests and the passage from fields to pins in Appendix~\ref{strictfour}. The formalization does not import \cite{Source} or prove Theorem~\ref{main} from the Ising Hamiltonian.
 
-The construction of the critical Gibbs state, spatial estimates, geometric cuts, identification of patch laws with the reveal process and parts of the continuum argument remain in the written proof. The companion does not derive \eqref{key} for the actual lattice or import the external formalization \cite{Source}.
-
+\paragraph{Earlier version.}
+The \href{https://github.com/huebner21/ising-critical-casimir/blob/54c30fc57c9202a972bf2814b51f77b0855d9be8/Paper/main.tex}{27 December manuscript} gave the order bounds, amplitude limits and non-strict comparison. Appendix~\ref{strictfour} supplies the argument excluding equality.
 \paragraph{Authorship and use of AI.}
 K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
 
-\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\clearpage
+\appendix
+\section{Why the limiting ratio exceeds four thirds}\label{strictfour}
+In Section~\ref{folding} the probability of fixing the middle layer between opposite walls was compared with the probability of fixing it in an unconditioned cylinder. The extra cost per area, in the width limit, is $H(n)-h_-(2n)$, where $H=h_--h_+$. Equality in the amplitude bound would force this cost to be $o(n^{-2})$. We show that one group of four spin averages already carries a positive cost on scale $n$, and that sufficiently separated groups retain a fixed fraction of this cost when imposed together.
+
+\begin{prop}\label{strictprop}
+Assume the spatial estimates of Section~\ref{inputs}, the bulk inputs of Section~\ref{alternative} and the four-point properties stated below. For some $c_*>0$ and all sufficiently large $n$,
+\[
+ n^2[H(n)-h_-(2n)]\ge c_* .
+\]
+Consequently, when $n^2h_\pm(n)\to a_\pm$ with $a_+>0$, one has $3a_-/4-a_+\ge c_*$ and $a_-/a_+>4/3$.
+\end{prop}
+
+\paragraph{Four-point input.}
+For four centred variables write
+\[
+ J(X_1,X_2,X_3,X_4)=
+ \tfrac12\left(\sum_{\{ij,kl\}}\E[X_iX_j]\E[X_kX_l]
+                         -\E[X_1X_2X_3X_4]\right),
+\]
+where the sum runs over the three pairings. We use the same letter for the corresponding continuum density at distinct points. This is minus one half of the fourth joint cumulant. At separated points $J$ is smooth, Euclidean invariant and homogeneous of degree $-4\Delta$ with $\Delta>0$ \cite[Theorem~2.1(1),(3), (2.4), (3.3)]{II}. We need no numerical estimate of $\Delta$.
+
+At a regular tetrahedron $J$ is strictly positive. To see why positivity survives localization, use the lattice lower bound of \cite[Theorem~2.12]{I} by a positive constant times the smallest of the three pair products. Average with four smooth nonnegative tests of integral one in small disjoint balls about the vertices, using the sums $L_n$ of Section~\ref{alternative}. All lattice separations are comparable to $n$, so the lower bound is a constant times $b_n^4g(n)^2\asymp1$ for sufficiently large $n$ at each fixed choice of balls. The constant stays positive as the balls shrink. Taking $n\to\infty$ first and then shrinking the balls gives the assertion by continuity.
+
+\begin{proof}
+\emph{Step 1. Reflection compares two cumulants.}
+Let $\theta$ reflect in $x_1=0$. In a symmetric free box choose spin sums $U_1,U_2$ with nonnegative reflection-invariant coefficients, and spin sums $V_1,V_2$ with nonnegative coefficients supported in $x_1>0$. Write $D_i=V_i-\theta V_i$, $U=U_1+U_2$ and $D=D_1+D_2$. The folding argument of Section~\ref{folding}, now with no end pins, gives the mixed-moment sign
+\[
+ \Cov(U_1^{i_1}U_2^{i_2},D_1^{j_1}D_2^{j_2})\le0
+ \qquad(i_1,i_2,j_1,j_2\in\{0,1,\ldots\}).
+\]
+Indeed, the $U_i$ depend only on agreement spins, including the plane, while the $D_i$ depend only on disagreement spins. Given the agreement set the two systems are independent. If the total degree on either side is odd, spin reversal on that side gives zero. Otherwise the expansion has nonnegative coefficients and Griffiths' inequalities make the first conditional moment increasing in the agreement set and the second decreasing. FKG gives the sign, as in the mixed-moment argument of Lebowitz \cite[(2.5)]{Leb}. This comparison passes to the free bulk state.
+
+Since $\E[U_iD_j]=0$ by reflection, the two cross pairings vanish. Expanding $D_1,D_2$ and reflecting both variables in two of the terms gives
+\begin{align*}
+ \Cov(U_1U_2,D_1D_2)&=-4\,\mathcal J,\\
+ \mathcal J&=J(U_1,U_2,V_1,V_2)-J(U_1,U_2,V_1,\theta V_2).
+\end{align*}
+In particular $\mathcal J\ge0$. For the continuum comparison use the grid samples $L_n(f)=b_nn^{-3}\sum_z f(z/n)\sigma_z$ throughout. Sampling at sites preserves reflection exactly when the first two tests are even in $x_1$. Take the bulk scaling limit for four smooth bumps of integral one, then shrink them to distinct points $a,b$ on the plane and $y,z$ on its positive side. This yields
+\[
+ J(a,b,y,z)\ \ge\ J(a,b,y,\theta z).
+\]
+
+\emph{Step 2. A shape for which the comparison is strict.}
+We want to change a distance on the left while keeping the entire reflected configuration on the right fixed up to isometry. For $s$ near one take
+\[
+ a,b=(0,\pm\tfrac12,0),\qquad y,z=(h,0,\pm s/2),\qquad
+ h=\tfrac12\sqrt{3-s^2}.
+\]
+Five distances are one on both sides. The sixth is $s$ on the left and $\sqrt3$ on the right, since $4h^2+s^2=3$ (Figure~\ref{fig:fold}). The reflected points are coplanar but distinct, so their value $B$ is well defined and independent of $s$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[ink!60] (-3.35,0)--(3.35,0) node[right] {$x_1=0$};
+\coordinate (y) at (-1.1,1.556);
+\coordinate (z) at (1.1,1.556);
+\coordinate (r) at (1.1,-1.556);
+\draw[sea,very thick] (y)--node[above,text=sea] {$s$} (z);
+\draw[ink!60,densely dashed,->] (1.1,1.42)--(1.1,-1.42);
+\draw[rust,very thick] (y)--(r);
+
+\node[rust,fill=white,inner sep=1pt] at (.54,-.764) {$\sqrt3$};
+\fill[ink] (0,0) circle (2pt) node[above right] {$a,b$};
+\fill[sea] (y) circle (2pt) node[left] {$y$};
+\fill[sea] (z) circle (2pt) node[right] {$z$};
+\fill[rust] (r) circle (2pt) node[right] {$\theta z$};
+\end{tikzpicture}
+\caption{View along the edge $ab$, so the two vertices project to the same point. As $s$ varies, the segment $yz$ changes length while $y$ and $\theta z$ remain opposite ends of a diameter of length $\sqrt3$. All distances from $a$ or $b$ to either moving point remain one.}\label{fig:fold}
+\end{figure}
+
+
+
+Near the regular tetrahedron write the unreflected value as a smooth function $F$ of the six edge lengths. Indeed the squared distances determine the Gram matrix of the three edge vectors from one vertex. This matrix is positive definite near the regular shape, and its Cholesky factor gives a smooth realization. The reflected comparison reads $F(\mathbf1+t e_i)\ge B$ for small $|t|$, where $e_i$ changes one edge. Relabelling the vertices gives the same inequality for each edge.
+
+If $F(\mathbf1)=B$, all six first derivatives would vanish. Yet homogeneity gives
+\[
+ \sum_{i=1}^6\partial_iF(\mathbf1)
+    =\left.\frac{d}{dr}F(r\mathbf1)\right|_{r=1}
+    =-4\Delta F(\mathbf1)<0 .
+\]
+In fact the derivatives are equal by symmetry and each is $-2\Delta F(\mathbf1)/3$. This proves $F(\mathbf1)>B$. Rychkov, Simmons-Duffin and Zan \cite[Fig.~1 and footnote~2]{RSZ} and Chang et al.\ \cite[(1.2)]{II} use tetrahedra to study a four-point function divided by its Wick sum. Such a quotient is invariant under dilation. Here the nonzero derivative of the unnormalized cumulant is essential.
+
+\emph{Step 3. Keeping the cost uniform as the central slab narrows.}
+The strict comparison concerns distinct continuum points. We need spin sums with bounded variance whose central supports eventually occupy a small fraction of the film thickness. Dilate the regular configuration so that $y,z$ have height two and choose fixed tests of integral one in small disjoint balls about them, entirely above height one. For the central tests take
+\[
+ f_i(x_2,x_3)\rho_q(x_1),\qquad \rho_q(t)=q\rho(qt).
+\]
+All factors are smooth, nonnegative and of integral one. The tangential supports around the dilated $a,b$ are small, disjoint and fixed, and $\rho$ is even with support in $(-1,1)$. By continuity, the difference of the two continuum kernels is bounded below by a positive constant throughout the product of these supports once $q$ is sufficiently large. Integrating and using convergence of the sampled moments at each fixed $q$ gives
+\[
+ \mathcal J\ge c>0 \qquad(q\ge q_0,\ n\ge N(q)\ge q).
+\]
+Only the threshold for $n$ may deteriorate with $q$.
+
+To check the variances, hold each sampled value constant on its lattice cell. For the central tests the integral in the normal coordinate is bounded uniformly in the transverse point, since $n^{-1}\sum_j\rho_q(j/n)\to1$ at each fixed $q$. Increasing $N(q)$ makes this sum at most two. The covariance kernel from Section~\ref{alternative} is bounded almost everywhere by
+\[
+ C|x-y|^{-p}\le C|x_\perp-y_\perp|^{-p}.
+\]
+The right side is locally integrable in the two transverse coordinates because $p<2$. The fixed tangential supports thus give a variance bound independent of $q$, and the outer tests satisfy the same bound. This order of limits avoids requiring a continuum field on a plane.
+
+\emph{Step 4. Converting the cumulant gap into a pinning cost.}
+For $L=\ell\cdot\sigma$ with $\ell\ge0$, equation~\eqref{ky} at $a=b=t\ell/2$ bounds the second derivative of $\log\E e^{tL}$ by $\Var_0 L$ for $t\ge0$. Integration at zero and spin reversal yield $\E e^{tL}\le e^{t^2\Var_0 L/2}$ for real $t$. Apply this to $U$ and use Cauchy--Schwarz on the two sums with nonnegative coefficients whose difference is $D$. We obtain a uniform bound $\E e^U\,\E e^D\le M$.
+
+In the expansion of $\Cov(U^2,D^2)$ every term has the same weak sign. Keeping only the product of the two cross terms and then retaining only degree $(2,2)$ in the exponential expansion gives
+\[
+ \Cov(U^2,D^2)\le4\Cov(U_1U_2,D_1D_2)\le-16c,\qquad
+ \Cov(e^U,e^D)\le\tfrac14\Cov(U^2,D^2)\le-4c .
+\]
+At each fixed mesh the sums are bounded, so the series converge absolutely. Since $-\log x\ge1-x$, we may retain a cost $\eta=2c/M>0$ in the inequality
+\[
+ -\log\frac{\E e^{U+D}}{\E e^U\,\E e^D}\ge\eta .
+\]
+
+This cost cannot decrease when we increase any symmetric or antisymmetric field strength. With these fields the two folded systems have nonnegative fields on their respective sets. A symmetric off-plane pair contributes twice its field on agreement sites only. The conditional mean of a symmetric spin sum increases with the agreement set and that of a reflected difference decreases. Thus their covariance, the mixed derivative of log partition, is nonpositive as in \cite[\S4, (6a), (7a)--(7b)]{vB}. Integrating from zero in the other field proves the monotonicity.
+
+Let $E$ pin the sites of positive central weight plus, and $B'$ pin sites of positive outer weight plus and their reflections minus. Applying the monotonicity in a finite symmetric box, taking the pinning limit and then exhausting the lattice gives
+\[
+ -\log\frac{\Prob(E\cap B')}{\Prob(E)\Prob(B')}\ge\eta .
+\]
+The same argument permits adding reflected sets of pins.
+
+\emph{Step 5. From a group of patches to the film.}
+Pack $k\ge\kappa(W/n)^2$ transverse translates into a stationary cylinder with free sides and disjoint buffers as in Section~\ref{packing}. The group diameters are $O(n)$ independently of $q$. For each of $E,B',E\cap B'$, the log probability given all earlier events of its type differs from its single-group bulk value by at most $\eta/6$. Indeed take enough shells that the conditional probability divided by its bulk value has oscillation at most $\tanh(\eta/12)$. Its bulk mean is one, so the ratio of maximum to minimum is at most $e^{\eta/6}$. The conditional specifications inside the shell agree. Each group therefore retains a cost of at least $\eta-3(\eta/6)=\eta/2$.
+
+Put $m=\lfloor n/q\rfloor$. Pin the whole slab $|j|\le m$ plus and add opposite walls at $\pm n$, keeping the existing pins beyond them. Once those two walls are fixed, the exterior pins cancel from the normalized probability by the Markov property. Given the slab, the two sides are independent and start at its plus faces. The probability of the slab itself cancels as well. In terms of the two-layer densities of Section~\ref{inputs}, the enlarged ratio is therefore
+\[
+ \frac{r_{+,+}(n-m)\,r_{+,-}(n-m)}{r_{+,-}(2n)} .
+\]
+Its cost is at least $k\eta/2$, so the width limit gives $n^2[H(n-m)-h_-(2n)]\ge\kappa\eta/2$.
+
+It remains to remove the extra central layers. Section~\ref{strict} gives $0\le H(j)-H(j+1)\le Cj^{-3}$, independently of the amplitude limits. For $q\ge2$,
+\[
+ 0\le n^2[H(n-m)-H(n)]\le Cn^2m/(n-m)^3\le8C/q .
+\]
+Choose $q$ once so that $8C/q\le\kappa\eta/4$, and only then take $n$ sufficiently large. This proves the residual bound with $c_*=\kappa\eta/4$. When the amplitudes exist, $n^2h_-(2n)\to a_-/4$, which proves the strict inequality.
+\end{proof}
+The proof gives no explicit numerical margin above $4/3$.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{0pt}\linespread{0.93}\selectfont\setlength{\parsep}{0pt}
 \bibitem{AM} D. B. Abraham and A. Macio\l ek. Casimir interactions in Ising strips with boundary fields. Exact results. \arx{0912.0104} (2009).
 \bibitem{AD} R. Ahlswede and D. E. Daykin. \href{https://doi.org/10.1007/BF00536201}{An inequality for the weights of two families of sets, their unions and intersections}. Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{43}, 183--185 (1978).
 \bibitem{ADC} M. Aizenman and H. Duminil-Copin. Marginal triviality of the scaling limits of critical 4D Ising and $\phi_4^4$ models. \arx{1912.07973} (2019).
@@ -684,7 +888,7 @@ K. H\"ubner directed the project. OpenAI Codex was used extensively to develop a
 \bibitem{Has12} M. Hasenbusch. Thermodynamic Casimir effect. Universality and corrections to scaling. \arx{1202.6206} (2012).
 \bibitem{H} T. C. Huang. Construction of the three-dimensional Ising conformal field theory. \hexcite{2612.02399v2} (2026).
 \bibitem{K} K. H\"ubner. Critical winding and boundary effects in the three-dimensional Ising model. \hexcite{2612.09449v1} (2026).
-\bibitem{Comp} K. H\"ubner. \emph{Critical Casimir forces in three-dimensional Ising films. Lean 4 proof companion}. Version 0.2.0 (2026). Lean and mathlib 4.29.0. \href{https://github.com/huebner21/ising-critical-casimir/tree/d160ca8ad7d2d64f639843a1fa152c097141afad/Lean}{Proof sources and reproduction guide}, \href{https://github.com/huebner21/ising-critical-casimir}{paper and exact checks}. Revision \texttt{d160ca8ad7}.
+\bibitem{Comp} K. H\"ubner. \emph{Critical Casimir forces in three-dimensional Ising films. Lean 4 proof companion}. Version 0.3.0 (2026), Lean and mathlib 4.29.0. \href{https://github.com/huebner21/ising-critical-casimir/tree/9e706114ef87f3b71b978be645431c014ef38cfc/Lean}{Proof sources and reproduction guide}, \href{https://github.com/huebner21/ising-critical-casimir/tree/9e706114ef87f3b71b978be645431c014ef38cfc/Checks}{verification logs and exact calculations}. Revision \texttt{9e706114ef}.
 \bibitem{Hucht} A. Hucht, D. Gr\"uneberg and F. M. Schmidt. Aspect-ratio dependence of thermodynamic Casimir forces. \arx{1012.4399} (2010).
 \bibitem{KY} D. Klein and W.-S. Yang. \href{https://doi.org/10.1007/BF01020047}{Some correlation inequalities for Ising antiferromagnets}. J. Stat. Phys. \textbf{57}, 1049--1058 (1989).
 \bibitem{Leb} J. L. Lebowitz. \href{https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf}{GHS and other inequalities}. Commun. Math. Phys. \textbf{35}, 87--92 (1974).
@@ -696,5 +900,18 @@ K. H\"ubner directed the project. OpenAI Codex was used extensively to develop a
 \bibitem{VG} O. Vasilyev, A. Gambassi, A. Macio\l ek and S. Dietrich. Monte Carlo simulation results for critical Casimir forces. \arx{0708.2902} (2007).
 \bibitem{VG2} O. Vasilyev, A. Gambassi, A. Macio\l ek and S. Dietrich. Universal scaling functions of critical Casimir forces obtained by Monte Carlo simulations. \arx{0812.0750} (2008).
 \bibitem{VMD} O. Vasilyev, A. Macio\l ek and S. Dietrich. Critical Casimir forces for Ising films with variable boundary fields. \arx{1106.5140} (2011).
+\bibitem{DSS} J. Ding, J. Song and R. Sun. A new correlation inequality for Ising models with external fields. \arx{2107.09243} (2022).
+\bibitem{PT} F. Parisen Toldin and S. Dietrich. Critical Casimir forces and adsorption profiles in the presence of a chemically structured substrate. \arx{1007.3913} (2010).
+\bibitem{DKPW} O. Diatlyk, H. Khanchandani, F. K. Popov and Y. Wang. Effective field theory of conformal boundaries. \arx{2406.01550} (2024).
+\bibitem{KRS} P. Kravchuk, A. Radcliffe and R. Sinha. Effective theory for fusion of conformal defects. \arx{2406.04561} (2024).
+\bibitem{Miao} R.-X. Miao. Bound of Casimir effect by holography. \arx{2412.04122} (2024).
+\bibitem{NN} P. Nowakowski and M. Napi\'orkowski. Properties of the solvation force of a two-dimensional Ising strip in scaling regimes. \arx{0908.1775} (2009).
+\bibitem{DVD} D. M. Dantchev, V. M. Vassilev and P. A. Djondjorov. Casimir force in a model with strongly adsorbing competing walls. Analytical results. \arx{1704.08986} (2017).
+\bibitem{RZ} J. Rudnick, R. Zandi, A. Shackell and D. Abraham. Boundary conditions and the critical Casimir force on an Ising model film. Exact results in one and two dimensions. \arx{1001.0994} (2010).
+\bibitem{HasShift} M. Hasenbusch. The thermodynamic Casimir force. A Monte Carlo study of the crossover between the ordinary and the normal surface universality class. \arx{1012.4986} (2011).
+\bibitem{Diehl} H. W. Diehl. Critical behaviour of three-dimensional Ising ferromagnets at imperfect surfaces. Bounds on the surface critical exponent $\beta_1$. \arx{cond-mat/9801254} (1998).
+\bibitem{Random} F. Parisen Toldin. Critical Casimir force in the presence of random local adsorption preference. \arx{1308.5220} (2015).
+\bibitem{RSZ} S. Rychkov, D. Simmons-Duffin and B. Zan. Non-gaussianity of the critical 3d Ising model. \arx{1612.02436} (2016).
+\bibitem{Heg} G. C. Hegerfeldt. \href{https://doi.org/10.1007/BF01614166}{Correlation inequalities for Ising ferromagnets with symmetries}. Commun. Math. Phys. \textbf{57}, 259--266 (1977).
 \end{thebibliography}
 \end{document}

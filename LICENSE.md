@@ -4,7 +4,7 @@ K. Hübner, *Critical Casimir forces in three-dimensional Ising films* (2026). [
 
 ## Manuscript and documentation
 
-The manuscript in [Paper](Paper/), including the LaTeX source, original figure and PDF, and the original explanatory documentation are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). See the [complete license](LICENSES/CC-BY-4.0.txt).
+The manuscript in [Paper](Paper/), including the LaTeX source, original figures and PDF, and the original explanatory documentation are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). See the [complete license](LICENSES/CC-BY-4.0.txt).
 
 Credit K. Hübner, link to the [source](https://github.com/huebner21/ising-critical-casimir) and the license, and indicate any changes.
 

@@ -8,4 +8,4 @@ The manuscript adapts the layout and develops arguments of K. Hübner's [critica
 
 [Audit.lean](Lean/Audit.lean) and [Replay.lean](Lean/Replay.lean) adapt the [winding utilities](https://github.com/huebner21/ising-critical-winding/tree/214aee419466d72ae6c708195bfbd778b1b3da38/Lean) to the Casimir module hierarchy and its theorem names. The winding utilities themselves adapt the [interval utilities](https://github.com/huebner21/ising-field-intervals/tree/d6be57c8d570f378dc601b4398b5e2a2fa5e4071/Lean). Copyright 2026 K. Hübner. These sources are distributed under the [Apache License 2.0](LICENSES/Apache-2.0.txt). Lean, mathlib and other installed dependencies retain their own terms. Their sources and build products are excluded.
 
-The manuscript, original figure and explanatory text are available under CC BY 4.0. See [licensing and reuse](LICENSE.md).
+The manuscript, original figures and explanatory text are available under CC BY 4.0. See [licensing and reuse](LICENSE.md).
