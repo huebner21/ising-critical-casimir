@@ -49,7 +49,7 @@
 \href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
 \vspace{10pt}
 \begin{abstract}
-We derive two-sided $d^{-3}$ bounds for the critical Casimir force per unit area in the simple cubic Ising model without assuming finite-size scaling, hyperscaling or any critical exponent. At zero bulk field the bounds hold for films of thickness $d$ with like or opposite fixed walls and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation. We prove that even the difference of these magnitudes has order $d^{-3}$, so the two signed forces cannot cancel at leading order. Using additional results on the bulk spin field, we show that multiplying each of the three force magnitudes and the excess repulsion by $d^3$ gives a positive finite limit. The limiting ratio of repulsion to attraction exceeds $4/3$.
+We derive two-sided $d^{-3}$ bounds for the critical Casimir force per unit area in the simple cubic Ising model without assuming finite-size scaling, hyperscaling or any critical exponent. At zero bulk field the bounds hold for films of thickness $d$ with like or opposite fixed walls and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation. We prove that even the difference of these magnitudes has order $d^{-3}$, so the two signed forces cannot cancel at leading order. Using additional results on the bulk spin field, we show that multiplying each of the three force magnitudes and the excess repulsion by $d^3$ gives a positive finite limit. A further comparison of four-spin correlations shows that the limiting ratio of repulsion to attraction is strictly greater than $4/3$.
 \end{abstract}
 
 \section{Critical forces and their amplitudes}
@@ -101,7 +101,7 @@ To isolate the difference, we ask how much it costs to fix the middle layer of a
  \mathcal R_d-\mathcal A_d\ \ge\ \mathcal R_{2d}+\mathcal R_{2d+1}
  \qquad(d\ge1,\ 0\le K<\infty).
 \]
-The right side explains the factor $4/3$. When $d^3\mathcal R_d$ has a positive limit, the two terms together retain one quarter of it. To exclude equality in the resulting amplitude bound, Appendix~\ref{strictfour} shows that the extra cost of fixing the middle layer has a positive contribution of order $d^{-2}$ per area. The numerical factor pertains only to the limit.
+Multiplying by $d^3$ and taking the limit gives $2(a_--a_+)\ge a_-/2$, hence $a_-/a_+\ge4/3$. Equality would require the extra cost per unit area of fixing the middle layer between opposite walls to be $o(d^{-2})$. Using the bulk four-point estimates, Appendix~\ref{strictfour} bounds this cost below by $c_*d^{-2}$ for all large $d$. Thus $3a_-/4-a_+\ge c_*>0$, which rules out equality. It follows that $\mathcal R_d/\mathcal A_d>4/3$ for all sufficiently large $d$, with no explicit threshold.
 
 \subsection{From bounds to limits}
 The power three comes from the geometry of the film and a discrete derivative. Across an area $W^2$ we can fit roughly $(W/d)^2$ pairs of correlated blocks at separation comparable to $d$. Buffers between pairs preserve a fixed positive contribution from each pair, even after conditioning on the others. A matching upper bound comes from revealing patches of diameter comparable to $d$. Together with the midpoint comparison, these estimates give residual free energies of order $d^{-2}$ per unit area. Convexity then bounds a one-layer difference by slopes over intervals of length comparable to $d$, supplying the additional factor $d^{-1}$. Sections~\ref{inputs} and~\ref{strict} carry out this argument using only the two spatial estimates and lattice inequalities. No continuum limit enters these order bounds.
@@ -272,7 +272,7 @@ As soon as $d^2h_\pm(d)\to a_\pm$ with $a_+>0$, this yields
 \[
  a_--a_+\ge\tfrac14a_-,\qquad \frac{a_-}{a_+}\ge\frac43 .
 \]
-This bounds the limiting ratio. It makes no claim that $\mathcal R_d/\mathcal A_d\ge 4/3$ at finite $d$.
+This argument bounds the limit and does not establish a factor of $4/3$ at every separation.
 
 \paragraph{A second proof of the summed bound.}
 One can also use Ding, Song and Sun \cite[Theorem~1.1]{DSS}. In a symmetric cylinder fix opposite spins on the planes at $\pm d$. By reflection and spin reversal the central magnetization is odd in the middle-layer field $t$. Thus their inequality bounds it for $t\ge0$ by the magnetization without the pins at the same field. Integrating from zero to infinity gives $p_d\le\pi_+$ in the stationary limit. Indeed $\log(p_d/\pi_+)=H_W^+(d)-H_W^-(d)+H_W^-(2d)$ by \eqref{layer}. The pointwise bound \eqref{mid} uses the stronger comparison $p_d\le p_{d+1}$.
@@ -323,7 +323,7 @@ These collections lie in the past and future of layers $0,n$. They are obtained 
 \paragraph{From residuals to forces.}
 The last step uses convexity to control local differences from estimates over much longer intervals. If $c/d^2\le v_d\le C/d^2$ and $v$ is convex, the backward drop per step to $\lfloor d/2\rfloor$ bounds $v_d-v_{d+1}$ from above. The forward drop per step to $Ad$ bounds it from below, where the integer $A$ is chosen so that $C/A^2<c/2$. Both bounds have order $d^{-3}$. If in addition $d^2v_d\to a$, use secants to $\lfloor(1\pm\epsilon)d\rfloor$ instead. After multiplication by $d^3$ the two secant bounds squeeze the scaled forward drop to $2a$ as $\epsilon\downarrow0$.
 
-Applying the order argument to $h_+,h_-,u$ and $h_\Delta$ proves all four inverse-cube bounds in Theorem~\ref{main}. To see why the strict factor extends to every separation, choose $d_0$ so that $\mathcal R_d-\mathcal A_d\ge c d^{-3}$ and $0<\mathcal A_d\le C d^{-3}$ for $d\ge d_0$. Proposition~\ref{allK} makes both $\mathcal A_d$ and $\mathcal R_d-\mathcal A_d$ nonincreasing. Thus $\mathcal A_d>0$ also for $d<d_0$, and we may take
+Applying the order argument to $h_+,h_-,u$ and $h_\Delta$ proves all four inverse-cube bounds in Theorem~\ref{main}. To obtain a uniform factor $1+\delta>1$ at every separation, choose $d_0$ so that $\mathcal R_d-\mathcal A_d\ge c d^{-3}$ and $0<\mathcal A_d\le C d^{-3}$ for $d\ge d_0$. Proposition~\ref{allK} makes both $\mathcal A_d$ and $\mathcal R_d-\mathcal A_d$ nonincreasing. Thus $\mathcal A_d>0$ also for $d<d_0$, and we may take
 \[
  \delta=\min\left\{c/C,\ (\mathcal R_{d_0}-\mathcal A_{d_0})/\mathcal A_1\right\}>0 .
 \]
@@ -447,7 +447,7 @@ Since $(L+4)m/k\le L+8$ and $0\le x_k\le B$ for an absolute $B$, we have
 \[
  x_n-x_k\le(24B+C)/L .
 \]
-The same construction works with $n$ and $k$ interchanged. Taking $L$ arbitrarily large proves the Cauchy criterion, although the proof supplies no rate for $N_L$. Denote the limits for $+,-$ by $a_+,a_-$, and put $a_p=4\lim_n n^2 h_p(n)$ because the period in \eqref{layer} is $2n$. Monotonicity of $u$ brackets odd periods by adjacent even periods. Equation~\eqref{orders}, the periodic lower bound and the secant argument now give the four positive limits. Section~\ref{folding} proves the non-strict comparison of amplitudes, leaving only the strict improvement in Appendix~\ref{strictfour}.
+The same construction works with $n$ and $k$ interchanged. Taking $L$ arbitrarily large proves the Cauchy criterion, although the proof supplies no rate for $N_L$. Denote the limits for $+,-$ by $a_+,a_-$, and put $a_p=4\lim_n n^2 h_p(n)$ because the period in \eqref{layer} is $2n$. Monotonicity of $u$ brackets odd periods by adjacent even periods. Equation~\eqref{orders}, the periodic lower bound and the secant argument now give the four positive limits. Section~\ref{folding} now gives $a_-/a_+\ge4/3$. Appendix~\ref{strictfour} uses the additional bulk inputs to exclude equality.
 
 \paragraph{Comparison of bulk models.}
 The source and receiver can be different models satisfying the same structural, order, area and screening hypotheses. If their fixed-precision data have the same limits in common isotropic length units, the proof gives \eqref{key} in both directions and hence equal amplitudes. Verifying this matching for other bulk models is a separate question.
@@ -721,14 +721,12 @@ The companion \cite{Comp} separates three implications of the hypotheses in Theo
 \begin{itemize}
 \item \texttt{CubicOrder.film\_orders} gives all four $d^{-3}$ comparisons and the uniform strict factor at every thickness from the residual bounds, curvature, periodic monotonicity and the summed midpoint inequality. It requires no limit of scaled residuals.
 \item \texttt{Limit.film\_amplitudes} derives the limiting forces and the limiting difference using also the comparison between meshes \eqref{key}. The formal argument proves convergence without assuming the amplitudes exist.
-\item \texttt{StrictFilm.limiting\_ratio} proves convergence of the force ratio to a value strictly above $4/3$ from the wall inputs and the uniform slab bound of Appendix~\ref{strictfour}. The companion separately checks the six-edge differentiation, reflected cumulant identity, exponential estimate from moment signs, packing arithmetic and removal of the slab. The non-strict bound needs only the summed midpoint comparison and residual limits.
+\item \texttt{StrictFilm.limiting\_ratio} proves convergence of the force ratio to a value strictly above $4/3$ from the wall inputs and the uniform slab bound of Appendix~\ref{strictfour}. The companion separately checks the six-edge differentiation, reflected cumulant identity, exponential estimate from moment signs, packing arithmetic and removal of the slab. The bound $a_-/a_+\ge4/3$ uses only the summed midpoint comparison and the positive residual limits.
 \end{itemize}
 Other modules check the trace and second-moment identities, the area estimate given a cut bound, and parts of the observation argument. These include the finite lattice condition under marginalization, estimates for rare assignments, the patch sum and a total variation criterion for Gaussian observations.
 
 The written proof supplies the Ising measures and their spatial estimates, the geometric cuts, the identification of the folded and conditional laws, and the derivation of \eqref{key} for the lattice. It also supplies the continuum input, the uniform choice of smeared tests and the passage from fields to pins in Appendix~\ref{strictfour}. The formalization does not import \cite{Source} or prove Theorem~\ref{main} from the Ising Hamiltonian.
 
-\paragraph{Earlier version.}
-The \href{https://github.com/huebner21/ising-critical-casimir/blob/54c30fc57c9202a972bf2814b51f77b0855d9be8/Paper/main.tex}{27 December manuscript} gave the order bounds, amplitude limits and non-strict comparison. Appendix~\ref{strictfour} supplies the argument excluding equality.
 \paragraph{Authorship and use of AI.}
 K. H\"ubner directed the project. OpenAI Codex was used extensively to develop arguments, search for prior work, draft and revise the text, implement Lean proofs and run internal checks. This manuscript is primarily AI-generated. Internal checks do not constitute independent peer review.
 

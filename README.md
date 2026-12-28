@@ -1,6 +1,6 @@
 # Critical Casimir forces in three-dimensional Ising films
 
-K. Hübner · [ORCID](https://orcid.org/0009-0001-6425-9527) · 28 December 2026 · Research draft
+K. Hübner · [ORCID](https://orcid.org/0009-0001-6425-9527) · 28 December 2026 · Preprint
 
 [Read the paper](Paper/Casimir.pdf) · [LaTeX source](Paper/main.tex) · [Lean guide](Lean/README.md) · [Exact finite checks](Checks/check.py)
 
@@ -16,7 +16,9 @@ Section 3.2 applies [van Beijeren’s spin comparison](https://webspace.science.
 
 $$ R_d-A_d\ \ge\ R_{2d}+R_{2d+1}. $$
 
-The theorem gives a strict relative margin at every separation at criticality. The **strict bound above 4/3** applies only to the limiting ratio. The corresponding non-strict bound follows by summing the inequality above or by applying [Ding, Song and Sun](https://arxiv.org/abs/2107.09243). Appendix A excludes equality by comparing a regular tetrahedron with a reflected configuration. Its extra inputs are the [four-point comparison](https://hexagonmath.org/pdf/2612.02172v1#page=10) and the [bulk scaling theorem](https://hexagonmath.org/pdf/2612.03251v1#page=5) of Chang, Liu, Ma and Xu. The proof gives no explicit margin above 4/3. Section 7.1 explains how the simulation estimates compare with this result.
+At criticality repulsion exceeds attraction at every separation. The factor **4/3 concerns the limiting ratio**. Multiplying the comparison by $d^3$ and taking the limit gives $2(a_--a_+)\ge a_-/2$, so $a_-/a_+\ge 4/3$. The summed comparison also follows from [Ding, Song and Sun](https://arxiv.org/abs/2107.09243).
+
+Appendix A excludes equality by comparing a regular tetrahedron with a reflected configuration. The extra cost per unit area of fixing the middle layer between opposite walls is at least $c_* d^{-2}$ for all sufficiently large $d$. Thus $3a_-/4-a_+\ge c_*>0$, giving $a_-/a_+>4/3$. This step uses the [four-point comparison](https://hexagonmath.org/pdf/2612.02172v1#page=10) and the [bulk scaling theorem](https://hexagonmath.org/pdf/2612.03251v1#page=5) of Chang, Liu, Ma and Xu. By convergence, the ratio also exceeds 4/3 for all sufficiently large separations. The proof gives neither a threshold nor an explicit margin above 4/3. Section 7.1 explains how the simulation estimates compare with this result.
 
 Section 1.3 separates earlier inequalities from the film limit argument. [Huang, Theorem 16.5](https://hexagonmath.org/pdf/2612.02399v2#page=98) uses two noisy neighbourhoods to compare kernels across a gap. Here we transport the probabilities of individual wall assignments between meshes and account for the change in separation. The mathematical inputs are detailed in Sections 2, 4 and 5.
 
