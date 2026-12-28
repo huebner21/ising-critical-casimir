@@ -14,3 +14,11 @@ import Casimir.Spin
 import Casimir.Power
 import Casimir.UniformGap
 import Casimir.Midpoint
+import Casimir.CubicOrder
+import Casimir.Tetra
+import Casimir.ExpGap
+import Casimir.FoldCross
+import Casimir.SoftCost
+import Casimir.Packed
+import Casimir.Slab
+import Casimir.StrictFilm

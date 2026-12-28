@@ -1,0 +1,6 @@
+exp(2K)=2   J difference=1570784/15139881   pinned slab ratio=1297/1764
+exp(2K)=3   J difference=812430/1825201   pinned slab ratio=1351/2511
+exp(2K)=5   J difference=9601064000/18454950801   pinned slab ratio=6469/14525
+exp(2K)=7   J difference=407849383494/1202907361931   pinned slab ratio=3637579/8305843
+All four-patch, field and slab identities passed in four free boxes.
+Checks include 196 mixed-power signs up to degree six on either side.

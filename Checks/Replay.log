@@ -1,4 +1,4 @@
-Kernel replay passed for 23 modules and 442 safe declarations.
+Kernel replay passed for 31 modules and 493 safe declarations.
 Checked target Casimir.Limit.film_amplitudes
 Checked target Casimir.Strict.log_gap
 Checked target Casimir.Spin.gibbs
@@ -10,3 +10,12 @@ Checked target Casimir.Secants.uniform_ratio
 Checked target Casimir.Midpoint.agreement_reweight
 Checked target Casimir.Midpoint.force_comparison
 Checked target Casimir.Midpoint.amplitude_ratio
+Checked target Casimir.CubicOrder.film_orders
+Checked target Casimir.Tetra.strict_fold
+Checked target Casimir.ExpGap.exp_gap
+Checked target Casimir.FoldCross.reflected_cov_of_involution
+Checked target Casimir.SoftCost.soft_cost
+Checked target Casimir.Packed.density
+Checked target Casimir.Slab.remove
+Checked target Casimir.Slab.strict_ratio
+Checked target Casimir.StrictFilm.limiting_ratio

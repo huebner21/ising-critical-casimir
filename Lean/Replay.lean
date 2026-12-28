@@ -28,7 +28,11 @@ def main : IO Unit := do
     throw (IO.userError "the base contains project modules")
   let targets := #[`Casimir.Limit.film_amplitudes, `Casimir.Strict.log_gap,
     `Casimir.Spin.gibbs, `Casimir.Screen.rare_increment, `Casimir.Screen.rare_collar,
-    `Casimir.Screen.screening_power, `Casimir.Clip.observation_cauchy, `Casimir.Secants.uniform_ratio, `Casimir.Midpoint.agreement_reweight, `Casimir.Midpoint.force_comparison, `Casimir.Midpoint.amplitude_ratio]
+    `Casimir.Screen.screening_power, `Casimir.Clip.observation_cauchy, `Casimir.Secants.uniform_ratio, `Casimir.Midpoint.agreement_reweight, `Casimir.Midpoint.force_comparison, `Casimir.Midpoint.amplitude_ratio,
+    `Casimir.CubicOrder.film_orders, `Casimir.Tetra.strict_fold, `Casimir.ExpGap.exp_gap,
+    `Casimir.FoldCross.reflected_cov_of_involution, `Casimir.SoftCost.soft_cost,
+    `Casimir.Packed.density, `Casimir.Slab.remove, `Casimir.Slab.strict_ratio,
+    `Casimir.StrictFilm.limiting_ratio]
   for target in targets do
     unless decls.contains target do
       throw (IO.userError s!"missing target {target}")

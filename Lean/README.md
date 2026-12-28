@@ -1,8 +1,8 @@
 # Critical Casimir forces in three-dimensional Ising films
 
-K. Hübner · Lean 4 proof companion · version 0.2.0 · 27 December 2026
+K. Hübner · Lean 4 proof companion · version 0.3.0 · 28 December 2026
 
-Start with [the statement of film_amplitudes](Casimir/Limit.lean) and compare it with Theorem 1 and Section 7 of the accompanying manuscript. The inputs are bounds and inequalities for real sequences. Their identification and verification for the physical film use the written proof.
+Theorem 1 separates the inverse-cube bounds, convergence of amplitudes and the strict ratio. The corresponding entry points are [film_orders](Casimir/CubicOrder.lean), [film_amplitudes](Casimir/Limit.lean) and [limiting_ratio](Casimir/StrictFilm.lean). These results take bounds and inequalities for real sequences as hypotheses. The paper verifies them for the physical film.
 
 ## Reproduction
 
@@ -15,7 +15,7 @@ lake env lean -DwarningAsError=true Audit.lean
 lake env lean --run Replay.lean
 ```
 
-The toolchain is Lean 4.29.0. The manifest fixes mathlib at 8a178386ffc0f5fef0b77738bb5449d50efeea95 and also fixes its dependencies. The local verification used cached dependencies with all nine checkouts matching their pinned revisions. No global LEAN_PATH was needed. [Build](../Checks/Build.log) includes the initial build and the additions to the root module. The [axiom audit](../Checks/Audit.log) visits the transitive dependency trees of every project declaration, including private and generated ones. The [replay](../Checks/Replay.log) imports the external dependencies alone and rechecks safe project declarations with Lean's kernel. The root import file contributes no theorems, so the module counts differ by one. The 22 proof modules contain 155 explicit theorem or lemma declarations across 3,179 lines. The kernel count of 442 includes generated helpers and definitions.
+The toolchain is Lean 4.29.0. The manifest fixes mathlib at 8a178386ffc0f5fef0b77738bb5449d50efeea95 and also fixes its dependencies. The local verification used cached dependencies with all nine checkouts matching their pinned revisions. No global LEAN_PATH was needed. [Build](../Checks/Build.log) records a fresh build of the project modules against those dependencies. The [axiom audit](../Checks/Audit.log) visits the transitive dependency trees of every project declaration, including private and generated ones. The [replay](../Checks/Replay.log) imports the external dependencies alone and rechecks safe project declarations with Lean's kernel. The root import file contributes no theorems, so the module counts differ by one. Across 30 proof modules the audit counts 493 declarations, including generated auxiliaries. The root module imports the other 30.
 
 ## How to read the verification
 
@@ -47,8 +47,23 @@ For a residual v, the scaled sequence is n²v(n) and its scaled forward drop is 
 | [Power](Casimir/Power.lean) | The mean and second moment estimate at every inverse power of the precision from the envelope, source bounds and scale inequalities |
 | [Midpoint](Casimir/Midpoint.lean) | The folded FKG estimate given the lattice and order hypotheses, the force difference calculation and the limiting ratio bound of 4/3 |
 | [Limit](Casimir/Limit.lean) | Three amplitude limits and the strictly positive limiting difference from the stated inputs |
+| [CubicOrder](Casimir/CubicOrder.lean) | All four cubic order estimates and a uniform strict factor for every thickness without cross-scale convergence |
+| [Tetra](Casimir/Tetra.lean) | Distances, directions and strictness from a differentiable homogeneous function with the six one-edge comparisons |
+| [FoldCross](Casimir/FoldCross.lean) | Cancellation of the two cross pairings from a law-preserving involution and the expansion into mixed terms |
+| [ExpGap](Casimir/ExpGap.lean) | Passage from all mixed-power signs to an exponential covariance bound |
+| [SoftCost](Casimir/SoftCost.lean) | A lower bound on the negative log moment ratio from the reflected cumulant gap and sign hypotheses |
+| [Packed](Casimir/Packed.lean) | Three conditional log errors, summation over disjoint groups and passage to the density limit |
+| [Slab](Casimir/Slab.lean) | The error 8C/q, uniform choice of q and the strict comparison of limiting amplitudes |
+| [StrictFilm](Casimir/StrictFilm.lean) | Scaled and unscaled force ratios tend to the same value strictly above 4/3 from the slab bound, mesh comparisons, residual bounds and convexity |
 
 ## Hypotheses of the formal results
+
+For Appendix A, `Tetra.strict_fold` takes the smooth local length description at the regular shape, its positive value, radial law of negative degree and the folded inequality along each coordinate as hypotheses. It proves a strict inequality at that shape. `SoftCost.soft_cost` is a separate finite-law result. It takes the positive cumulant difference, reflection invariance, the mixed signs, positivity of the joint exponential moment and a bound on the product of means. `Packed.density` assumes the count, conditional cost bounds and the comparison with the enlarged cost. `StrictFilm.limiting_ratio` assumes, for a single c > 0, all large integers q and then all n large enough depending on q, that
+
+    c ≤ n² [h₋(n−⌊n/q⌋) − h₊(n−⌊n/q⌋) − h₋(2n)].
+
+It obtains the amplitude limits and 3a₋/4 − a₊ ≥ c/2. None of those limits or the strict ratio are input hypotheses. These lemmas are separate. The cumulant estimate for the actual test functions, the geometry of the packing, field monotonicity and Markov factorization of the slab are supplied in the paper.
+
 
 For Section 3.2, `Casimir.Midpoint.agreement_reweight` checks the opposite covariance sign under the lattice condition for positive weights and the stated monotonicities. In the film these tests are the conditional probabilities of the middle event and the extra pins. The physical identification of the agreement weights and the order properties of these tests remain in the paper. `force_comparison` takes the decreasing midpoint residual as input for positive distances. `amplitude_ratio` takes the eventual inequality h₋(2d) ≤ h₋(d) − h₊(d), two scaled residual limits and positivity of a₊. It proves 4/3 ≤ a₋/a₊. The result is a bound on the limit, separate from the uniform strict inequality in `UniformGap.lean`.
 

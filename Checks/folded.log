@@ -1,0 +1,5 @@
+Exact vertical-chain cases: 11700
+One example (d,width,exp(2K)) = (1,2,2). Pinned ratio 187/196 soft ratio 662167/670672
+Cumulant identities and mixed covariance checks: 1040
+Soft-field to pinning comparisons: 20
+No finite enumeration proves a uniform lower bound or a scaling limit.
