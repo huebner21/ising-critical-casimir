@@ -49,11 +49,12 @@
 \href{https://orcid.org/0009-0001-6425-9527}{ORCID 0009-0001-6425-9527}}\par
 \vspace{10pt}
 \begin{abstract}
-At the critical point of the simple cubic Ising model, the Casimir force per unit area decays as $d^{-3}$ with film thickness $d$. We prove this law at zero bulk field for fixed walls of either relative orientation and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation, and the difference between the two magnitudes obeys the same inverse-cube law. To establish two-sided bounds we express the forces as differences of convex residual free energies. We then compare films at different lattice spacings using recent results on the bulk spin field. This comparison shows that multiplying each force magnitude and the excess repulsion by $d^3$ gives a positive, finite limit. Finally, by reflecting one vertex of a tetrahedron of four spins, we prove that the limiting ratio of repulsion to attraction exceeds $4/3$.
+We derive two-sided $d^{-3}$ bounds for the critical Casimir force per unit area in the simple cubic Ising model without assuming finite-size scaling, hyperscaling or any critical exponent. At zero bulk field the bounds hold for films of thickness $d$ with like or opposite fixed walls and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation. We prove that even the difference of these magnitudes has order $d^{-3}$, so the two signed forces cannot cancel at leading order. Using additional results on the bulk spin field, we show that multiplying each of the three force magnitudes and the excess repulsion by $d^3$ gives a positive finite limit. The limiting ratio of repulsion to attraction exceeds $4/3$.
 \end{abstract}
 
 \section{Critical forces and their amplitudes}
-Finite-size scaling predicts that doubling the thickness of a three-dimensional critical film reduces the Casimir force per area by a factor approaching eight \cite{FG,DD}. In an Ising film the walls attract if they favour the same spin and repel if they favour opposite spins. What happens when we average these two signed forces? Even if both obey the inverse-cube law, their leading terms could cancel. We show that the average stays repulsive and retains the same power of the thickness.
+\paragraph{What is new.}
+Finite-size scaling has long predicted the inverse-cube law \cite{DD,FG}. We derive it directly from the lattice model, without assuming a power law for bulk correlations or taking a continuum limit. When the film grows by one layer, the cost of reversing a wall \cite{K} drops by the \emph{sum} of the two force magnitudes. Here we bound each force separately and prove that their \emph{difference} also has order $d^{-3}$.
 
 \paragraph{Model and sign convention.}
 On the simple cubic lattice we give a spin configuration weight $\exp(K\sum_{\{i,j\}}\sigma_i\sigma_j)$, with each nearest-neighbour bond counted once and no bulk field. Two fixed layers of transverse area $W^2$ lie $d$ bonds apart and carry like $(++)$ or opposite $(+-)$ spins. We also consider periodic boundaries $(\per)$ with normal period $d\ge3$. Writing $p_\infty$ for the bulk log partition function per site, we set
@@ -87,7 +88,7 @@ If the bulk hypotheses of Section~\ref{alternative} and Appendix~\ref{strictfour
 \end{thm}
 
 \subsection{What wall reversal measures}
-The distinction between two measurements explains why the separate forces require an argument of their own. The cost per area of reversing a wall is $f_d=q_{++}(d)-q_{+-}(d)$. Theorem~2 of \cite{K} gives $f_d\asymp d^{-2}$ with a perimeter error at finite width. Taking its thickness difference and, separately, averaging the signed forces gives
+Let $f_d=q_{++}(d)-q_{+-}(d)$ be the cost per unit area of reversing a wall. Theorem~2 of \cite{K} gives $f_d\asymp d^{-2}$ with a perimeter error at finite width. Taking the thickness difference of this cost and averaging the two signed forces give distinct combinations of the magnitudes
 \[
  f_d-f_{d+1}=\mathcal R_d+\mathcal A_d,\qquad
  \tfrac12(\Fac_{+-}+\Fac_{++})(d+\tfrac12)
@@ -103,7 +104,7 @@ To isolate the difference, we ask how much it costs to fix the middle layer of a
 The right side explains the factor $4/3$. When $d^3\mathcal R_d$ has a positive limit, the two terms together retain one quarter of it. To exclude equality in the resulting amplitude bound, Appendix~\ref{strictfour} shows that the extra cost of fixing the middle layer has a positive contribution of order $d^{-2}$ per area. The numerical factor pertains only to the limit.
 
 \subsection{From bounds to limits}
-The proof has two steps. In Sections~\ref{inputs} and~\ref{strict} we estimate each residual free energy separately. Packing correlated blocks gives a lower bound for attraction, and the second moment of the joint density of two layers gives the periodic residual. Convexity turns the resulting $d^{-2}$ bounds into $d^{-3}$ bounds for the forces. This step requires neither a continuum limit nor an assumed value of a critical exponent.
+The power three comes from the geometry of the film and a discrete derivative. Across an area $W^2$ we can fit roughly $(W/d)^2$ pairs of correlated blocks at separation comparable to $d$. Buffers between pairs preserve a fixed positive contribution from each pair, even after conditioning on the others. A matching upper bound comes from revealing patches of diameter comparable to $d$. Together with the midpoint comparison, these estimates give residual free energies of order $d^{-2}$ per unit area. Convexity then bounds a one-layer difference by slopes over intervals of length comparable to $d$, supplying the additional factor $d^{-1}$. Sections~\ref{inputs} and~\ref{strict} carry out this argument using only the two spatial estimates and lattice inequalities. No continuum limit enters these order bounds.
 
 Two-sided bounds still allow oscillations of the scaled forces. To rule them out, Section~\ref{noise} compares films at any two sufficiently large integer separations. Fixing an entire plate is an increasingly rare event, so weak convergence of the bulk spin field gives little direct information about its probability. We instead predict the event from noisy observations around the plate. On a second lattice the same predictions can be bounded by fixing spins on slightly larger sets. The change in geometry can be chosen to realize every target separation, and its cost can be controlled uniformly in the transverse area.
 

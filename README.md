@@ -4,7 +4,15 @@ K. Hübner · [ORCID](https://orcid.org/0009-0001-6425-9527) · 28 December 2026
 
 [Read the paper](Paper/Casimir.pdf) · [LaTeX source](Paper/main.tex) · [Lean guide](Lean/README.md) · [Exact finite checks](Checks/check.py)
 
-At criticality the force per area decays as **d⁻³** for both choices of fixed walls and for periodic boundaries. Opposite walls repel more strongly than like walls attract at every separation. Even the excess repulsion has order d⁻³. Section 3.2 applies [van Beijeren’s spin comparison](https://webspace.science.uu.nl/~beije101/pub/InterfaceSharpness.pdf#page=5) to a whole middle layer. Writing R for repulsion and A for attraction in magnitude, taking a thickness difference gives, at every finite ferromagnetic coupling,
+## What is new
+
+We derive matching **d⁻³ upper and lower bounds** for the force per unit area in the critical simple cubic Ising film **without assuming finite-size scaling, hyperscaling or any critical exponent**. The inverse-cube law is a longstanding prediction. The lattice argument gives the order for like fixed walls, opposite fixed walls and periodic boundaries. It also shows that the excess of repulsion over attraction has the same order, so the two signed forces do not cancel at leading order.
+
+The thickness difference of the wall-reversal cost gives the sum of the two force magnitudes. Here we control the individual magnitudes and their difference. We use additional bulk results for the existence of positive limiting amplitudes and the strict limiting ratio.
+
+## Comparing the forces
+
+Section 3.2 applies [van Beijeren’s spin comparison](https://webspace.science.uu.nl/~beije101/pub/InterfaceSharpness.pdf#page=5) to a whole middle layer. Writing R for repulsion and A for attraction in magnitude, taking a thickness difference gives, at every finite ferromagnetic coupling,
 
 $$ R_d-A_d\ \ge\ R_{2d}+R_{2d+1}. $$
 
